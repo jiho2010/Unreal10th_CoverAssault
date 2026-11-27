@@ -3,13 +3,13 @@
 using UnrealBuildTool;
 using System.Collections.Generic;
 
-public class Unreal10th_ProjectA1Target : TargetRules
+public class Unreal10th_CoverAssaultTarget : TargetRules
 {
-	public Unreal10th_ProjectA1Target(TargetInfo Target) : base(Target)
+	public Unreal10th_CoverAssaultTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 
-		ExtraModuleNames.AddRange( new string[] { "Unreal10th_ProjectA1" } );
+		ExtraModuleNames.AddRange( new string[] { "Unreal10th_CoverAssault" } );
 	}
 }

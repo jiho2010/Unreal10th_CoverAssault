@@ -7,7 +7,7 @@
 #include "MyActor.generated.h"
 
 UCLASS()
-class UNREAL10TH_PROJECTA1_API AMyActor : public AActor
+class UNREAL10TH_COVERASSAULT_API AMyActor : public AActor
 {
 	GENERATED_BODY()
 	
