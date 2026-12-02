@@ -29,7 +29,7 @@ bool UCACoverComponent::TryEnterCover(ACACoverActor* Cover)
     if (!Character || !Character->IsAlive() || IsInCover() || !IsValid(Cover)
         || (Character->GetWeapon() && Character->GetWeapon()->IsReloading()) || !Cover->TryOccupy(this)) return false;
     const FTransform Anchor = Cover->GetCoverTransform();
-    if (!Character->TeleportTo(Anchor.GetLocation(), Anchor.Rotator(), false, false))
+    if (!Character->SetActorLocationAndRotation(Anchor.GetLocation(), Anchor.Rotator(), false, nullptr, ETeleportType::None))
     {
         Cover->Release(this);
         return false;

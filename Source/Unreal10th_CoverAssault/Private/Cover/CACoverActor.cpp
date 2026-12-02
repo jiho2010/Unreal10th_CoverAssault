@@ -17,6 +17,7 @@ ACACoverActor::ACACoverActor()
     CoverMesh->SetRelativeLocation(FVector(0, 0, 80));
     CoverMesh->SetRelativeScale3D(FVector(0.5, 1.8, 1.6));
     CoverMesh->SetCollisionProfileName(TEXT("BlockAll"));
+    CoverMesh->SetCollisionObjectType(ECC_WorldDynamic);
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
     CoverMesh->SetStaticMesh(Cube.Object);
     InteractionArea = CreateDefaultSubobject<UBoxComponent>(TEXT("InteractionArea"));
@@ -78,6 +79,7 @@ void ACACoverActor::BreakCover()
 {
     if (Occupant.IsValid()) Occupant->HandleCoverUnavailable(this);
     Occupant.Reset();
+    SetActorHiddenInGame(true);
     CoverMesh->SetVisibility(false);
     HealthBarWidget->SetVisibility(false);
     CoverMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -87,6 +89,7 @@ void ACACoverActor::BreakCover()
 void ACACoverActor::RestoreCover()
 {
     HealthComponent->ResetHealth();
+    SetActorHiddenInGame(false);
     CoverMesh->SetVisibility(true);
     HealthBarWidget->SetVisibility(true);
     CoverMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);

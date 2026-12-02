@@ -12,4 +12,6 @@ class UNREAL10TH_COVERASSAULT_API ACAHUD : public AHUD
 
 public:
     virtual void DrawHUD() override;
+    UFUNCTION(BlueprintPure) int32 GetDisplayedKillCount() const;
+    UFUNCTION(BlueprintPure) int32 GetDisplayedResultCount() const;
 };

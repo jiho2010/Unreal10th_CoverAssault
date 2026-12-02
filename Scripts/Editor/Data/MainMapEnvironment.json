@@ -1,0 +1,3777 @@
+{
+  "source": "Original UE 5.7 AssetRegistry dependencies; original map SHA256 matched on 2026-11-30",
+  "map_package": "/Game/Map/Lv_MainMap",
+  "preserved_original_actor_count": 276,
+  "mappings": [
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Air_Compressor_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Air_Compressor_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Antenna_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Antenna_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Trim_Panel_5",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Trim_Panel_5"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Trim_Panel_7",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Trim_Panel_7"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Boxes_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Boxes_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Boxes_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Boxes_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Ceiling_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Ceiling_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Ceiling_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Ceiling_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Master_Concrete_1",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Master_Concrete_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_3",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_3"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_5",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_5"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_6",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_6"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_7",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_7"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_8",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_8"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_9",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_9"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_10",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_10"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_1_Wall_11",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_1_Wall_11"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_2_Wall_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_2_Wall_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_2_Wall_3",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_2_Wall_3"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_2_Wall_5",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_2_Wall_5"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Building_2_Wall_6",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Building_2_Wall_6"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Cardboard_Box_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Cardboard_Box_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Cardboard_Box_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Cardboard_Box_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Concrete_Block_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Concrete_Block_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Concrete_Block_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Concrete_Block_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_ElectricalBox_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_ElectricalBox_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Electric_Panel_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Electric_Panel_1",
+      "allowed_empty_material_slots": [
+        1
+      ],
+      "evidence": "Original UE 5.7 Maps and As mesh both have empty steel1 material slot at index 1; verified 2026-11-30"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Fan_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Fan_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Fence_2",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Fence_2"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Fence_Grill",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Fence_Grill"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_FuelTank_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_FuelTank_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Fuel_Tank",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Fuel_Tank"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Gas_Tank_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Gas_Tank_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Adv_Props_A",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Adv_Props_A"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Adv_Props_B",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Adv_Props_B"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_PowerGenerator_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_PowerGenerator_1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Basic_Trim_A",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Basic_Trim_A"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Ventilation_V1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Ventilation_V1"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Metal_A",
+      "target_package": "/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Metal_A"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Woodencable_1",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Woodencable_1"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_10",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_10"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_18",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_18"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_03",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_03"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_04",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_04"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_05",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_05"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_06",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_06"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_08",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_08"
+    },
+    {
+      "original_package": "/Game/Maps/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_09",
+      "target_package": "/Game/As/Ruined_Modern_Buildings/Assets/Meshes/Destroyed_Skyscrapers/SM_Destroyed_Skyscraper_09"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Fuel_Tank_Middle",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Fuel_Tank_Middle"
+    },
+    {
+      "original_package": "/Game/Maps/TreatmentStation/Meshes/SM_Barrel_B",
+      "target_package": "/Game/As/TreatmentStation/Meshes/SM_Barrel_B"
+    }
+  ],
+  "native_actors": [
+    {
+      "name": "DirectionalLight_0",
+      "class": "/Script/Engine.DirectionalLight",
+      "location": {
+        "z": 400.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 112.360672,
+        "pitch": -49.51711,
+        "yaw": -10.308601
+      }
+    },
+    {
+      "name": "SkyAtmosphere_0",
+      "class": "/Script/Engine.SkyAtmosphere",
+      "location": {
+        "z": -6000.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "SkyLight_0",
+      "class": "/Script/Engine.SkyLight",
+      "location": {
+        "z": 600.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "ExponentialHeightFog_0",
+      "class": "/Script/Engine.ExponentialHeightFog",
+      "location": {
+        "z": -6850.0,
+        "x": -5600.0,
+        "y": -50.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "VolumetricCloud_0",
+      "class": "/Script/Engine.VolumetricCloud",
+      "location": {
+        "z": 700.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "PlayerStart_0",
+      "class": "/Script/Engine.PlayerStart",
+      "location": {
+        "z": 92.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "Floor_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -0.5,
+        "x": 4380.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "NavMeshBoundsVolume_0",
+      "class": "/Script/NavigationSystem.NavMeshBoundsVolume",
+      "location": {
+        "z": 1520.0,
+        "x": 3260.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "RecastNavMesh-Default",
+      "class": "/Script/NavigationSystem.RecastNavMesh",
+      "location": {
+        "z": 0.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 2269.999817,
+        "y": 7000.000113
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_7",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 2249.999987,
+        "y": 0.000112
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8230.000183,
+        "y": 6999.999857
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_9",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8230.000013,
+        "y": -0.000143
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_11",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -2359.999951,
+        "y": -4470.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_13",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 2250.000138,
+        "y": -6219.999888
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_18",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 4250.000139,
+        "y": -6229.999839
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_22",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -7749.999861,
+        "y": -6230.000131
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_24",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -5749.999861,
+        "y": -6240.000082
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_25",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -3749.999861,
+        "y": -6250.000034
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_26",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1749.999861,
+        "y": -6259.999985
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_27",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 250.00014,
+        "y": -6269.999936
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_29",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 5730.000199,
+        "y": -8719.999652
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_35",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -4379.999951,
+        "y": -4470.000049
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_36",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -4380.0,
+        "y": -2450.000049
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_37",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -2360.0,
+        "y": -2450.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000052,
+        "y": -2649.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6340.000052,
+        "y": -2649.999638
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.00007,
+        "y": -3419.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.00007,
+        "y": -3419.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000046,
+        "y": -2409.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_10",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000076,
+        "y": -3669.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_11",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000061,
+        "y": -3039.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Fan_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6800.000094,
+        "y": -4399.999626
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6800.000072,
+        "y": -3499.999626
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6800.000048,
+        "y": -2499.999626
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6800.000024,
+        "y": -1499.999626
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_14",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000092,
+        "y": -4299.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_15",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000052,
+        "y": -2649.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_17",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000033,
+        "y": -1879.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_18",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000036,
+        "y": -2019.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_19",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000021,
+        "y": -1389.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_21",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.00007,
+        "y": -3419.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_22",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000052,
+        "y": -2649.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_23",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000033,
+        "y": -1879.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_24",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6339.999895,
+        "y": 3790.000362
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_25",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000006,
+        "y": -759.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_26",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.99999,
+        "y": -129.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_27",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.999975,
+        "y": 500.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_28",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.99996,
+        "y": 1130.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_29",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.999944,
+        "y": 1760.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_30",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.999929,
+        "y": 2390.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_31",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.999864,
+        "y": 5050.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_32",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.99988,
+        "y": 4420.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_33",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6219.999895,
+        "y": 3790.000359
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_34",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999977,
+        "y": 430.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_35",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999977,
+        "y": 430.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_36",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999995,
+        "y": -339.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_37",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999995,
+        "y": -339.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_38",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000014,
+        "y": -1109.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_39",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000014,
+        "y": -1109.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_40",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.99992,
+        "y": 2740.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_41",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.99992,
+        "y": 2740.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_42",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999939,
+        "y": 1970.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_43",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999939,
+        "y": 1970.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_44",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999958,
+        "y": 1200.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_45",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999958,
+        "y": 1200.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_46",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999864,
+        "y": 5050.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_47",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999864,
+        "y": 5050.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_48",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999883,
+        "y": 4280.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_49",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999883,
+        "y": 4280.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_50",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6559.999902,
+        "y": 3510.000368
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_51",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6659.999902,
+        "y": 3510.00037
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_54",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.00003,
+        "y": -1779.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_55",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000015,
+        "y": -1149.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_56",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.0,
+        "y": -519.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_57",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999984,
+        "y": 110.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_58",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999969,
+        "y": 740.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_59",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999954,
+        "y": 1370.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_60",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999938,
+        "y": 2000.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_61",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999923,
+        "y": 2630.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_62",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999908,
+        "y": 3260.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_63",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999892,
+        "y": 3890.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_64",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999877,
+        "y": 4520.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_65",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6819.999862,
+        "y": 5150.000374
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Fan_4",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999999,
+        "y": -499.999626
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_5",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999975,
+        "y": 500.000374
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999951,
+        "y": 1500.000374
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_7",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999926,
+        "y": 2500.000374
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999902,
+        "y": 3500.000374
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Fan_9",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2300.0,
+        "x": 6799.999878,
+        "y": 4500.000374
+      },
+      "rotation": {
+        "roll": 90.000122,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.994988,
+        "y": 3429.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.994971,
+        "y": 4129.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.994954,
+        "y": 4829.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.994937,
+        "y": 5529.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_4",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -1330.994937,
+        "y": 5529.00496
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_5",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -1330.994971,
+        "y": 4129.00496
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -1330.994988,
+        "y": 3429.00496
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_7",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -1330.995022,
+        "y": 2029.00496
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -1330.995022,
+        "y": 2029.00496
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_9",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -2070.995023,
+        "y": 1989.004978
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_10",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -2770.995023,
+        "y": 1989.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_11",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -3470.995023,
+        "y": 1989.005012
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_12",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -4170.995023,
+        "y": 1989.005029
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_16",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -4170.994936,
+        "y": 5569.005029
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_17",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -3470.994936,
+        "y": 5569.005012
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_18",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -2770.994936,
+        "y": 5569.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_19",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 420.0,
+        "x": -2070.994936,
+        "y": 5569.004978
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_20",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -2770.994937,
+        "y": 5529.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_21",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -3470.994937,
+        "y": 5529.005012
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_22",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -4170.994937,
+        "y": 5529.005029
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_26",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -4170.995022,
+        "y": 2029.005029
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_27",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -3470.995022,
+        "y": 2029.005012
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_28",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -2770.995022,
+        "y": 2029.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_29",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.995022,
+        "y": 2029.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_30",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.995022,
+        "y": 2029.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Wall_31",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 20.0,
+        "x": -1370.995005,
+        "y": 2729.004961
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -1730.995022,
+        "y": 2029.999965
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -1740.994988,
+        "y": 3429.00497
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -2770.994988,
+        "y": 3429.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -2770.994971,
+        "y": 4129.004995
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_4",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -1740.994971,
+        "y": 4129.00497
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_5",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -3821.122412,
+        "y": 4129.004899
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -3821.122429,
+        "y": 3429.005021
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_7",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -3810.995022,
+        "y": 2030.000015
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Building_1_Ceiling_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -2760.995022,
+        "y": 2029.99999
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "SM_Fence_0",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.330223,
+        "x": -5350.000025,
+        "y": -1420.000073
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5150.000025,
+        "y": -1420.000068
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -4760.000025,
+        "y": -1420.000058
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -4370.000025,
+        "y": -1420.000049
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_4",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3980.000025,
+        "y": -1420.000039
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_5",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3590.000025,
+        "y": -1420.00003
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_6",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3200.000025,
+        "y": -1420.00002
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_7",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2810.000025,
+        "y": -1420.000011
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_8",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2420.000025,
+        "y": -1420.000001
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_9",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2030.000025,
+        "y": -1419.999992
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_10",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1640.000025,
+        "y": -1419.999982
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_11",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.330223,
+        "x": -1330.000113,
+        "y": -1519.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_12",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000103,
+        "y": -1719.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_13",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000084,
+        "y": -2109.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_14",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000065,
+        "y": -2499.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_15",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000046,
+        "y": -2889.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_16",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000027,
+        "y": -3279.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_17",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1330.000008,
+        "y": -3669.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_18",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1329.999989,
+        "y": -4059.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_19",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1329.99997,
+        "y": -4449.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_20",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1329.999951,
+        "y": -4839.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_21",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1329.999932,
+        "y": -5229.999975
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999877
+      }
+    },
+    {
+      "name": "SM_Fence_22",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.330223,
+        "x": -5400.000113,
+        "y": -1520.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_23",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000103,
+        "y": -1720.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_24",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000084,
+        "y": -2110.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_25",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000065,
+        "y": -2500.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_26",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000046,
+        "y": -2890.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_27",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000027,
+        "y": -3280.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_28",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5400.000008,
+        "y": -3670.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_29",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5399.999989,
+        "y": -4060.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_30",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5399.99997,
+        "y": -4450.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_31",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5399.999951,
+        "y": -4840.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_32",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5399.999932,
+        "y": -5230.000074
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999876
+      }
+    },
+    {
+      "name": "SM_Fence_33",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.330223,
+        "x": -5349.999925,
+        "y": -5520.000073
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_34",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -5149.999925,
+        "y": -5520.000068
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_35",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -4759.999925,
+        "y": -5520.000058
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_36",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -4369.999925,
+        "y": -5520.000049
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_37",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3979.999925,
+        "y": -5520.000039
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_38",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3589.999925,
+        "y": -5520.00003
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_39",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -3199.999925,
+        "y": -5520.00002
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_40",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2809.999925,
+        "y": -5520.000011
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_41",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2419.999925,
+        "y": -5520.000001
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_42",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -2029.999925,
+        "y": -5519.999992
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "SM_Fence_43",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 5.337456,
+        "x": -1639.999925,
+        "y": -5519.999982
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.000123
+      }
+    },
+    {
+      "name": "StaticMeshActor_1",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 6479.999835,
+        "y": 6239.999631
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_5",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 4479.999835,
+        "y": 6249.99968
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_10",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 2479.999834,
+        "y": 6199.999728
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_12",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 479.999835,
+        "y": 6209.999777
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_14",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1520.000165,
+        "y": 6219.999826
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_15",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -3520.000165,
+        "y": 6229.999874
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_16",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -5520.000165,
+        "y": 6239.999923
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_17",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 9429.999858,
+        "y": 5300.000438
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_23",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -7000.000231,
+        "y": 8969.999887
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 179.999998
+      }
+    },
+    {
+      "name": "StaticMeshActor_28",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -10739.999893,
+        "y": -4940.000204
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -90.000003
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_13",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000089,
+        "y": -4189.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_16",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000089,
+        "y": -4189.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_67",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000108,
+        "y": -4949.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_68",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000108,
+        "y": -4949.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_69",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 860.0,
+        "x": 6660.000126,
+        "y": -5719.99963
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_70",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6560.000126,
+        "y": -5719.999632
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999787
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_72",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000086,
+        "y": -4049.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_73",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": -10.0,
+        "x": 6220.000101,
+        "y": -4679.999641
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999772
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_74",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000107,
+        "y": -4929.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "SM_Building_2_Wall_75",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1730.0,
+        "x": 6820.000122,
+        "y": -5559.999626
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 89.999803
+      }
+    },
+    {
+      "name": "StaticMeshActor_39",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.0,
+        "y": -1890.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_40",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.0,
+        "y": 100.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_41",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.0,
+        "y": 2100.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_42",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.0,
+        "y": 4100.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_44",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.000165,
+        "y": 6069.999923
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 179.999998
+      }
+    },
+    {
+      "name": "StaticMeshActor_45",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -8000.000165,
+        "y": -3890.000077
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 179.999998
+      }
+    },
+    {
+      "name": "StaticMeshActor_55",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 30.0,
+        "x": -1600.0,
+        "y": -1540.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_57",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1240.0,
+        "y": -1750.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_59",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1160.0,
+        "y": -5420.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_61",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1160.0,
+        "y": -5140.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_62",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1160.0,
+        "y": -4860.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_64",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1550.0,
+        "x": -1880.0,
+        "y": 1990.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_65",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1550.0,
+        "x": -2130.0,
+        "y": 1990.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_66",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1550.0,
+        "x": -2380.0,
+        "y": 1990.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_74",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1120.0,
+        "y": 5510.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_76",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1190.0,
+        "y": 5590.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_78",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1230.0,
+        "y": 5470.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_80",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 80.0,
+        "x": -1180.0,
+        "y": 5520.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_82",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1260.0,
+        "y": 5320.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_84",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 180.0,
+        "y": 4820.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -40.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_86",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -60.0,
+        "y": 4490.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_88",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1300.0,
+        "y": 3130.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_90",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 1790.0,
+        "x": -2300.0,
+        "y": 5090.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_92",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 2430.0,
+        "x": 7000.0,
+        "y": -4740.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_94",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1840.0,
+        "y": 1910.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_96",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -2000.0,
+        "y": 1870.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_98",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1710.0,
+        "y": 1870.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_104",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -4500.0,
+        "y": 1710.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_106",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -4020.0,
+        "y": 1740.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_112",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -1230.0,
+        "y": -1580.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -89.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_2",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 40.0,
+        "y": 5140.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 30.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_3",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -350.0,
+        "y": 4480.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_4",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -290.0,
+        "y": 5010.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_19",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -340.0,
+        "y": 4750.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_20",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 250.0,
+        "y": 4560.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -10.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_21",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -180.0,
+        "y": 5240.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 179.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_30",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -70.0,
+        "y": 4880.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_31",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -550.0,
+        "y": 4540.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_33",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -30.0,
+        "y": 4570.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 169.999999
+      }
+    },
+    {
+      "name": "StaticMeshActor_34",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 180.0,
+        "y": 4850.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 100.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_47",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -10.0,
+        "y": -4810.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_51",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -130.0,
+        "y": -4810.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_52",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -10.0,
+        "y": -4920.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_53",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -130.0,
+        "y": -4920.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_54",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -10.0,
+        "y": -5030.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_56",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -130.0,
+        "y": -5030.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_60",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -910.0,
+        "y": -5200.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_63",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -910.0,
+        "y": -4990.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_67",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 110.0,
+        "y": -4810.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_68",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 110.0,
+        "y": -4920.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_69",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 110.0,
+        "y": -5030.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_73",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 130.0,
+        "y": 4510.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_77",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -100.0,
+        "y": 4460.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_81",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -320.0,
+        "y": 4620.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 30.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_85",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 30.0,
+        "y": 5070.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": -40.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_463",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 5530.0,
+        "y": -15710.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_465",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 14330.0,
+        "y": -3500.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_467",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 3020.0,
+        "y": 16950.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_469",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -2930.0,
+        "y": -12820.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_471",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -5170.0,
+        "y": 14730.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_475",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": 16550.0,
+        "y": 5160.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_477",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -16280.0,
+        "y": -270.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_482",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -16620.0,
+        "y": -6690.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    },
+    {
+      "name": "StaticMeshActor_486",
+      "class": "/Script/Engine.StaticMeshActor",
+      "location": {
+        "z": 0.0,
+        "x": -17690.0,
+        "y": 4370.0
+      },
+      "rotation": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    }
+  ]
+}

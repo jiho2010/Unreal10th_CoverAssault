@@ -1,4 +1,7 @@
 #include "Character/CAPlayerCharacter.h"
+#include "Animation/AnimMontage.h"
+#include "TimerManager.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -32,6 +35,8 @@ ACAPlayerCharacter::ACAPlayerCharacter()
     Movement->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
     Movement->bOrientRotationToMovement = true;
 
+    static ConstructorHelpers::FObjectFinder<UAnimMontage> DeathAsset(TEXT("/Game/Characters/Mannequins/Anims/Death/AM_Death.AM_Death"));
+    DeathMontage = DeathAsset.Object;
     WeaponClass = ACAWeapon::StaticClass();
     CoverComponent = CreateDefaultSubobject<UCACoverComponent>(TEXT("CoverComponent"));
     HealthComponent = CreateDefaultSubobject<UCAHealthComponent>(TEXT("HealthComponent"));
@@ -199,6 +204,8 @@ float ACAPlayerCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 
 void ACAPlayerCharacter::HandleHealthDepleted()
 {
+    if (IsDeath || IsActorBeingDestroyed()) return;
+    IsDeath = true;
     if (Weapon) Weapon->CancelReload();
     CoverComponent->ExitCover(true);
     SetAiming(false);
@@ -206,6 +213,15 @@ void ACAPlayerCharacter::HandleHealthDepleted()
     GetCharacterMovement()->StopMovementImmediately();
     GetCharacterMovement()->DisableMovement();
     if (APlayerController* PC = Cast<APlayerController>(Controller)) DisableInput(PC);
+    if (DeathMontage) PlayAnimMontage(DeathMontage, 1.0f);
+    // Original PlayMontage exec -> Delay(2): independent of montage completion.
+    GetWorldTimerManager().SetTimer(DeathResultTimer, this, &ACAPlayerCharacter::CompleteDeath, 2.0f, false);
+}
+
+void ACAPlayerCharacter::CompleteDeath()
+{
+    if (!IsDeath || IsActorBeingDestroyed()) return;
+    // Original result widget reads the current kill count after the delay.
     if (ACAGameMode* Mode = GetWorld()->GetAuthGameMode<ACAGameMode>()) Mode->FinishRun();
 }
 
@@ -215,8 +231,14 @@ void ACAPlayerCharacter::ToggleCover() { CoverComponent->ToggleCover(); }
 void ACAPlayerCharacter::HandleCoverChanged(bool bInCover) { IsInCover = bInCover; }
 void ACAPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    GetWorldTimerManager().ClearTimer(DeathResultTimer);
     AimInCameraTimeline.Stop();
     AimOutCameraTimeline.Stop();
     if (Weapon) { Weapon->CancelReload(); Weapon->Destroy(); }
     Super::EndPlay(EndPlayReason);
+}
+
+void ACAPlayerCharacter::RecordEnemyDefeat()
+{
+    if (DefeatedEnemyCount < MAX_int32) ++DefeatedEnemyCount;
 }

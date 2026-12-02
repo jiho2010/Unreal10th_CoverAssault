@@ -6,8 +6,8 @@ public class Unreal10th_CoverAssault : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new[] {
-            "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "UMG"
+            "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "UMG", "AIModule"
         });
-        PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore" });
+        PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "NavigationSystem" });
     }
 }

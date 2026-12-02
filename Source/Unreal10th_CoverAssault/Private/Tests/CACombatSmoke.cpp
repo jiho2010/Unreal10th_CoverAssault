@@ -269,13 +269,14 @@ namespace CACombatSmoke
                 MainCover->InteractionArea->UpdateOverlaps();
                 Check(Cover->TryEnterCover(MainCover.Get()) && Weapon->TryReload(), TEXT("New cover can be used after previous cover removed"));
                 UGameplayStatics::ApplyDamage(Pawn, 1000.0f, PC, Weapon, nullptr);
-                Check(!Weapon->IsReloading() && !Cover->IsInCover() && !Pawn->IsAlive() && Pawn->GetHealthComponent()->GetCurrentHealth() == 0.0f && Mode->IsRunOver(), TEXT("Health depletion clears reload, cover, and ends run"));
+                Check(!Weapon->IsReloading() && !Cover->IsInCover() && !Pawn->IsAlive() && Pawn->GetHealthComponent()->GetCurrentHealth() == 0.0f && !Mode->IsRunOver(), TEXT("Health depletion clears reload and cover before delayed result"));
                 Check(!Weapon->TryFire() && !Weapon->TryReload(), TEXT("Dead player cannot fire or reload"));
                 Advance(EPhase::Death);
                 break;
             case EPhase::Death:
-                if (Time >= 0.55f)
+                if (Time >= 2.1f)
                 {
+                    Check(Mode->IsRunOver(), TEXT("Death result appears after original two second delay"));
                     Check(Weapon->GetAmmo() == 49, TEXT("Death leaves no delayed ammo grant"));
                     Finish();
                 }

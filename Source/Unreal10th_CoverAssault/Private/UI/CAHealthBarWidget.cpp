@@ -10,7 +10,7 @@ TSharedRef<SWidget> UCAHealthBarWidget::RebuildWidget()
         ProgressBar = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), TEXT("ProgressBar"));
         WidgetTree->RootWidget = ProgressBar;
     }
-    ProgressBar->SetFillColorAndOpacity(FLinearColor(0.704348f, 0.451776f, 0.0f, 1.0f));
+    ProgressBar->SetFillColorAndOpacity(FillColor);
     ProgressBar->SetPercent(HealthPercent);
     return Super::RebuildWidget();
 }
@@ -19,4 +19,10 @@ void UCAHealthBarWidget::SetHealth(float Current, float Maximum)
 {
     HealthPercent = Maximum > 0.0f ? FMath::Clamp(Current / Maximum, 0.0f, 1.0f) : 0.0f;
     if (ProgressBar) ProgressBar->SetPercent(HealthPercent);
+}
+
+void UCAHealthBarWidget::SetFillColor(FLinearColor Color)
+{
+    FillColor = Color;
+    if (ProgressBar) ProgressBar->SetFillColorAndOpacity(FillColor);
 }

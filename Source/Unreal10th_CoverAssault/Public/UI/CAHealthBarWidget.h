@@ -9,6 +9,8 @@ class UNREAL10TH_COVERASSAULT_API UCAHealthBarWidget : public UUserWidget
 {
     GENERATED_BODY()
 public:
+    UFUNCTION(BlueprintCallable) void SetFillColor(FLinearColor Color);
+    UFUNCTION(BlueprintPure) FLinearColor GetFillColor() const { return FillColor; }
     UFUNCTION(BlueprintCallable) void SetHealth(float Current, float Maximum);
     UFUNCTION(BlueprintPure) float GetHealthPercent() const { return HealthPercent; }
 protected:
@@ -16,4 +18,5 @@ protected:
 private:
     UPROPERTY(Transient) TObjectPtr<UProgressBar> ProgressBar;
     float HealthPercent = 1.0f;
+    FLinearColor FillColor = FLinearColor(0.704348f, 0.451776f, 0.0f, 1.0f);
 };

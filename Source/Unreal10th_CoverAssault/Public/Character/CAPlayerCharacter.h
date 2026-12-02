@@ -3,6 +3,8 @@
 #include "GameFramework/Character.h"
 #include "Components/TimelineComponent.h"
 #include "CAPlayerCharacter.generated.h"
+class UAnimMontage;
+class ACAEnemyDrone;
 class UCameraComponent;
 class USpringArmComponent;
 class UInputAction;
@@ -23,6 +25,7 @@ public:
     virtual float TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent,
         AController* EventInstigator, AActor* DamageCauser) override;
     UFUNCTION(BlueprintPure, Category="Player") bool IsAlive() const;
+    UFUNCTION(BlueprintPure, Category="Player") int32 GetDefeatedEnemyCount() const { return DefeatedEnemyCount; }
     UFUNCTION(BlueprintPure, Category="Player") bool IsAiming() const { return IsAim; }
     UFUNCTION(BlueprintPure, Category="Player") UCAHealthComponent* GetHealthComponent() const { return HealthComponent; }
     UFUNCTION(BlueprintPure, Category="Player") ACAWeapon* GetWeapon() const { return Weapon; }
@@ -32,6 +35,8 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<UCACoverComponent> CoverComponent;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<USpringArmComponent> CameraBoom;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<UCameraComponent> FollowCamera;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Player|Death") TObjectPtr<UAnimMontage> DeathMontage;
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="State") bool IsDeath = false;
     // Read-only presentation state retains the original animation Blueprint's property names.
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="State") bool IsAim = false;
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="State") bool IsInCover = false;
@@ -54,6 +59,11 @@ protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
+    friend class ACAEnemyDrone;
+    UPROPERTY(Transient, VisibleInstanceOnly, Category="Player") int32 DefeatedEnemyCount = 0;
+    void RecordEnemyDefeat();
+    FTimerHandle DeathResultTimer;
+    void CompleteDeath();
     UPROPERTY(Transient) TObjectPtr<ACAWeapon> Weapon;
     UPROPERTY(Transient) TObjectPtr<UCurveFloat> AimCameraAlphaCurve;
     FTimeline AimInCameraTimeline;

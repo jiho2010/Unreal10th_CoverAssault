@@ -21,9 +21,12 @@ public:
     UFUNCTION(BlueprintPure, Category="Run")
     bool IsRunOver() const { return bRunOver; }
 
+    UFUNCTION(BlueprintPure, Category="Run") int32 GetResultKillCount() const { return ResultKillCount; }
+
     UPROPERTY(BlueprintAssignable, Category="Run")
     FCAOnRunEnded OnRunEnded;
 
 private:
     bool bRunOver = false;
+    UPROPERTY(Transient) int32 ResultKillCount = 0;
 };

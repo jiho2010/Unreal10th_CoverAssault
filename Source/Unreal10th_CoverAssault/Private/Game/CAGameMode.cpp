@@ -2,6 +2,7 @@
 #include "Character/CAPlayerCharacter.h"
 #include "Player/CAPlayerController.h"
 #include "UI/CAHUD.h"
+#include "Kismet/GameplayStatics.h"
 
 ACAGameMode::ACAGameMode()
 {
@@ -13,6 +14,8 @@ ACAGameMode::ACAGameMode()
 void ACAGameMode::FinishRun()
 {
     if (bRunOver) return;
+    if (const ACAPlayerCharacter* Player = Cast<ACAPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0)))
+        ResultKillCount = Player->GetDefeatedEnemyCount();
     bRunOver = true;
     OnRunEnded.Broadcast();
 }

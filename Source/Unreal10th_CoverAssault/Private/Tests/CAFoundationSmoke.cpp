@@ -126,14 +126,23 @@ namespace CAFoundationSmoke
                 Check(Health->GetCurrentHealth() == 80.0f, TEXT("Zero damage leaves health unchanged"));
                 Pawn->SetAiming(true);
                 UGameplayStatics::ApplyDamage(Pawn, 1000.0f, Controller, Controller, UDamageType::StaticClass());
-                Check(Health->GetCurrentHealth() == 0.0f && !Pawn->IsAlive() && Mode->IsRunOver(),
-                    TEXT("Overkill clamps health to zero and ends the actual run"));
+                Check(Health->GetCurrentHealth() == 0.0f && !Pawn->IsAlive() && !Mode->IsRunOver(),
+                    TEXT("Overkill clamps health to zero and starts death delay"));
                 Check(!Pawn->IsAiming() && Pawn->GetCharacterMovement()->MovementMode == MOVE_None,
                     TEXT("Death cancels aim and disables movement"));
                 Check(UGameplayStatics::ApplyDamage(Pawn, 10.0f, Controller, Controller, UDamageType::StaticClass()) == 0.0f
                     && Health->GetCurrentHealth() == 0.0f, TEXT("Damage after death is rejected without negative health"));
                 Advance(EPhase::WaitingForRestart);
                 Controller->CARestart();
+                break;
+
+            case EPhase::WaitingForRestart:
+                if (PhaseTime >= 2.1f)
+                {
+                    Check(Mode->IsRunOver(), TEXT("Death finishes run after two seconds"));
+                    Controller->CARestart();
+                    PhaseTime = 0.0f;
+                }
                 break;
 
             case EPhase::AfterRestart:
