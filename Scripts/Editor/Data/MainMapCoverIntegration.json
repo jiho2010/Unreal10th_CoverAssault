@@ -1,0 +1,1103 @@
+{
+  "placements": [
+    {
+      "name": "BP_Cover_C_1",
+      "label": "BP_Cover",
+      "location": [
+        200.0,
+        260.0,
+        -0.4999
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "CA.OriginalActor.BP_Cover_C_1"
+    },
+    {
+      "name": "BP_Cover_C_2",
+      "label": "BP_Cover2",
+      "location": [
+        200.0,
+        1500.0,
+        -0.499915
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "CA.OriginalActor.BP_Cover_C_2"
+    },
+    {
+      "name": "BP_Cover_C_4",
+      "label": "BP_Cover3",
+      "location": [
+        200.0,
+        -1200.0,
+        -0.4999
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "tag": "CA.OriginalActor.BP_Cover_C_4"
+    }
+  ],
+  "original": [
+    {
+      "name": "Defaults",
+      "components": [
+        {
+          "name": "DefaultSceneRoot",
+          "class": "SceneComponent",
+          "parent": null,
+          "location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Cover",
+          "class": "StaticMeshComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            75.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.75,
+            1.5,
+            1.5
+          ],
+          "world_location": [
+            0.0,
+            0.0,
+            75.0
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "CoverCollision",
+          "class": "BoxComponent",
+          "parent": "Cover",
+          "location": [
+            -156.66666666666669,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            3.75,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            -117.50000000000001,
+            0.0,
+            75.0
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "Custom",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>"
+          },
+          "overlaps": true,
+          "hidden": true,
+          "visible": true,
+          "navigation": true,
+          "extent": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        {
+          "name": "Scene",
+          "class": "SceneComponent",
+          "parent": "CoverCollision",
+          "location": [
+            19.333333333333343,
+            -2.433593149220315e-07,
+            13.333333333333334
+          ],
+          "rotation": [
+            0.0,
+            89.99999930282692,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            -63.124999999999986,
+            -3.6503897238304727e-07,
+            95.0
+          ],
+          "world_rotation": [
+            0.0,
+            89.99999930282692,
+            -0.0
+          ]
+        },
+        {
+          "name": "Cube",
+          "class": "StaticMeshComponent",
+          "parent": "Cover",
+          "location": [
+            9.0,
+            -7.798270007675795e-15,
+            -30.000000000000007
+          ],
+          "rotation": [
+            -0.0,
+            -5.6843418860807996e-14,
+            0.0
+          ],
+          "scale": [
+            1.1999999999999997,
+            1.1666666666666665,
+            0.41666666666666663
+          ],
+          "world_location": [
+            6.75,
+            -1.1697405011513692e-14,
+            29.999999999999986
+          ],
+          "world_rotation": [
+            -0.0,
+            -5.6843418860808e-14,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "HealthBarWidget",
+          "class": "WidgetComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            170.0
+          ],
+          "rotation": [
+            0.0,
+            179.99999860565387,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            0.0,
+            0.0,
+            170.0
+          ],
+          "world_rotation": [
+            0.0,
+            179.99999860565387,
+            -0.0
+          ],
+          "profile": "UI",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "draw_size": [
+            200.0,
+            5.0
+          ],
+          "space": "<WidgetSpace.WORLD: 0>"
+        }
+      ]
+    },
+    {
+      "name": "BP_Cover_C_1",
+      "components": [
+        {
+          "name": "DefaultSceneRoot",
+          "class": "SceneComponent",
+          "parent": null,
+          "location": [
+            200.0,
+            260.0,
+            -0.4999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            260.0,
+            -0.4999
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Cover",
+          "class": "StaticMeshComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            75.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.75,
+            1.5,
+            1.5
+          ],
+          "world_location": [
+            200.0,
+            260.0,
+            74.5001
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "CoverCollision",
+          "class": "BoxComponent",
+          "parent": "Cover",
+          "location": [
+            -156.66666666666669,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            3.75,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            82.49999999999999,
+            260.0,
+            74.5001
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "Custom",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>"
+          },
+          "overlaps": true,
+          "hidden": true,
+          "visible": true,
+          "navigation": true,
+          "extent": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        {
+          "name": "Scene",
+          "class": "SceneComponent",
+          "parent": "CoverCollision",
+          "location": [
+            19.333333333333343,
+            -2.433593149220315e-07,
+            13.333333333333334
+          ],
+          "rotation": [
+            0.0,
+            89.99999930282692,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            136.875,
+            259.999999634961,
+            94.5001
+          ],
+          "world_rotation": [
+            0.0,
+            89.99999930282692,
+            -0.0
+          ]
+        },
+        {
+          "name": "Cube",
+          "class": "StaticMeshComponent",
+          "parent": "Cover",
+          "location": [
+            9.0,
+            -7.798270007675795e-15,
+            -30.000000000000007
+          ],
+          "rotation": [
+            -0.0,
+            -5.6843418860807996e-14,
+            0.0
+          ],
+          "scale": [
+            1.1999999999999997,
+            1.1666666666666665,
+            0.41666666666666663
+          ],
+          "world_location": [
+            206.75,
+            260.0,
+            29.50009999999999
+          ],
+          "world_rotation": [
+            -0.0,
+            -5.6843418860808e-14,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "HealthBarWidget",
+          "class": "WidgetComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            170.0
+          ],
+          "rotation": [
+            0.0,
+            179.99999860565387,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            260.0,
+            169.5001
+          ],
+          "world_rotation": [
+            0.0,
+            179.99999860565387,
+            -0.0
+          ],
+          "profile": "UI",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "draw_size": [
+            200.0,
+            5.0
+          ],
+          "space": "<WidgetSpace.WORLD: 0>"
+        }
+      ]
+    },
+    {
+      "name": "BP_Cover_C_2",
+      "components": [
+        {
+          "name": "DefaultSceneRoot",
+          "class": "SceneComponent",
+          "parent": null,
+          "location": [
+            200.0,
+            1500.0,
+            -0.499915
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            1500.0,
+            -0.499915
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Cover",
+          "class": "StaticMeshComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            75.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.75,
+            1.5,
+            1.5
+          ],
+          "world_location": [
+            200.0,
+            1500.0,
+            74.500085
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "CoverCollision",
+          "class": "BoxComponent",
+          "parent": "Cover",
+          "location": [
+            -156.66666666666669,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            3.75,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            82.49999999999999,
+            1500.0,
+            74.500085
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "Custom",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>"
+          },
+          "overlaps": true,
+          "hidden": true,
+          "visible": true,
+          "navigation": true,
+          "extent": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        {
+          "name": "Scene",
+          "class": "SceneComponent",
+          "parent": "CoverCollision",
+          "location": [
+            19.333333333333343,
+            -2.433593149220315e-07,
+            13.333333333333334
+          ],
+          "rotation": [
+            0.0,
+            89.99999930282692,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            136.875,
+            1499.9999996349611,
+            94.500085
+          ],
+          "world_rotation": [
+            0.0,
+            89.99999930282692,
+            -0.0
+          ]
+        },
+        {
+          "name": "Cube",
+          "class": "StaticMeshComponent",
+          "parent": "Cover",
+          "location": [
+            9.0,
+            -7.798270007675795e-15,
+            -30.000000000000007
+          ],
+          "rotation": [
+            -0.0,
+            -5.6843418860807996e-14,
+            0.0
+          ],
+          "scale": [
+            1.1999999999999997,
+            1.1666666666666665,
+            0.41666666666666663
+          ],
+          "world_location": [
+            206.75,
+            1500.0,
+            29.500084999999984
+          ],
+          "world_rotation": [
+            -0.0,
+            -5.6843418860808e-14,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "HealthBarWidget",
+          "class": "WidgetComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            170.0
+          ],
+          "rotation": [
+            0.0,
+            179.99999860565387,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            1500.0,
+            169.500085
+          ],
+          "world_rotation": [
+            0.0,
+            179.99999860565387,
+            -0.0
+          ],
+          "profile": "UI",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "draw_size": [
+            200.0,
+            5.0
+          ],
+          "space": "<WidgetSpace.WORLD: 0>"
+        }
+      ]
+    },
+    {
+      "name": "BP_Cover_C_4",
+      "components": [
+        {
+          "name": "DefaultSceneRoot",
+          "class": "SceneComponent",
+          "parent": null,
+          "location": [
+            200.0,
+            -1200.0,
+            -0.4999
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            -1200.0,
+            -0.4999
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Cover",
+          "class": "StaticMeshComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            75.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.75,
+            1.5,
+            1.5
+          ],
+          "world_location": [
+            200.0,
+            -1200.0,
+            74.5001
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "CoverCollision",
+          "class": "BoxComponent",
+          "parent": "Cover",
+          "location": [
+            -156.66666666666669,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            3.75,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            82.49999999999999,
+            -1200.0,
+            74.5001
+          ],
+          "world_rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "profile": "Custom",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_STATIC: 0>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_IGNORE: 0>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_IGNORE: 0>"
+          },
+          "overlaps": true,
+          "hidden": true,
+          "visible": true,
+          "navigation": true,
+          "extent": [
+            50.0,
+            50.0,
+            50.0
+          ]
+        },
+        {
+          "name": "Scene",
+          "class": "SceneComponent",
+          "parent": "CoverCollision",
+          "location": [
+            19.333333333333343,
+            -2.433593149220315e-07,
+            13.333333333333334
+          ],
+          "rotation": [
+            0.0,
+            89.99999930282692,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            136.875,
+            -1200.0000003650389,
+            94.5001
+          ],
+          "world_rotation": [
+            0.0,
+            89.99999930282692,
+            -0.0
+          ]
+        },
+        {
+          "name": "Cube",
+          "class": "StaticMeshComponent",
+          "parent": "Cover",
+          "location": [
+            9.0,
+            -7.798270007675795e-15,
+            -30.000000000000007
+          ],
+          "rotation": [
+            -0.0,
+            -5.6843418860807996e-14,
+            0.0
+          ],
+          "scale": [
+            1.1999999999999997,
+            1.1666666666666665,
+            0.41666666666666663
+          ],
+          "world_location": [
+            206.75,
+            -1200.0,
+            29.50009999999999
+          ],
+          "world_rotation": [
+            -0.0,
+            -5.6843418860808e-14,
+            0.0
+          ],
+          "profile": "BlockAllDynamic",
+          "collision_enabled": "<CollisionEnabled.QUERY_AND_PHYSICS: 3>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_BLOCK: 2>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "mesh": "/Engine/BasicShapes/Cube.Cube",
+          "materials": [
+            "/Game/Maps/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"
+          ]
+        },
+        {
+          "name": "HealthBarWidget",
+          "class": "WidgetComponent",
+          "parent": "DefaultSceneRoot",
+          "location": [
+            0.0,
+            0.0,
+            170.0
+          ],
+          "rotation": [
+            0.0,
+            179.99999860565387,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "world_location": [
+            200.0,
+            -1200.0,
+            169.5001
+          ],
+          "world_rotation": [
+            0.0,
+            179.99999860565387,
+            -0.0
+          ],
+          "profile": "UI",
+          "collision_enabled": "<CollisionEnabled.QUERY_ONLY: 1>",
+          "object_type": "<CollisionChannel.ECC_WORLD_DYNAMIC: 1>",
+          "responses": {
+            "ECC_WORLD_STATIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_WORLD_DYNAMIC": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_PAWN": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_CAMERA": "<CollisionResponseType.ECR_OVERLAP: 1>",
+            "ECC_VISIBILITY": "<CollisionResponseType.ECR_BLOCK: 2>"
+          },
+          "overlaps": true,
+          "hidden": false,
+          "visible": true,
+          "navigation": true,
+          "draw_size": [
+            200.0,
+            5.0
+          ],
+          "space": "<WidgetSpace.WORLD: 0>"
+        }
+      ]
+    }
+  ],
+  "map_package": "/Game/Map/Lv_MainMap"
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "name": "BP_Wall_C_3",
+    "location": [
+      0.0,
+      3000.0,
+      0.0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "47ba3ba8238743484e32a2a56e7cf82b6905ade3ede4aefb2144b00f53258f67",
+    "expected_bounds": {
+      "center": [
+        0.0,
+        3000.0,
+        0.0
+      ],
+      "extent": [
+        1000.0,
+        1.0,
+        1000.0
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_4",
+    "location": [
+      2690.0,
+      -2010.0,
+      80.0
+    ],
+    "rotation": [
+      0.0,
+      90.0,
+      60.0
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "c66ba063493b1c8d52a30807a9608e222add4ec0a3fed2100f6217fe3ee4b4ec",
+    "expected_bounds": {
+      "center": [
+        2690.0,
+        -2010.0,
+        80.00000000000001
+      ],
+      "extent": [
+        216.6313509461097,
+        250.0,
+        125.21650635094608
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_5",
+    "location": [
+      80.0,
+      -3030.0,
+      100.0
+    ],
+    "rotation": [
+      0.0,
+      180.0,
+      0.0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "b5da21c49045e63142dcef8447566927a78ea4061352a36ad9e87d394cad658b",
+    "expected_bounds": {
+      "center": [
+        79.99999999999989,
+        -3030.0,
+        100.0
+      ],
+      "extent": [
+        999.9999999999995,
+        1.0,
+        1000.0
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_6",
+    "location": [
+      2800.0,
+      -1010.0,
+      80.0
+    ],
+    "rotation": [
+      0.0,
+      90.0,
+      60.0
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "d4a0c57805683a1807f71fe1227556799843599859be522bcaa3a1346355c2fd",
+    "expected_bounds": {
+      "center": [
+        2800.0,
+        -1010.0,
+        80.00000000000001
+      ],
+      "extent": [
+        216.6313509461097,
+        250.0,
+        125.21650635094608
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_7",
+    "location": [
+      2800.0,
+      1000.0,
+      80.0
+    ],
+    "rotation": [
+      0.0,
+      90.0,
+      60.0
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "5e7693688d4d4a83462b8c89c7cf4d671702d0e47658cd53f55d60152c4bb8d9",
+    "expected_bounds": {
+      "center": [
+        2800.0,
+        1000.0,
+        80.00000000000001
+      ],
+      "extent": [
+        216.6313509461097,
+        250.0,
+        125.21650635094608
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_8",
+    "location": [
+      2690.0,
+      2050.0,
+      80.0
+    ],
+    "rotation": [
+      0.0,
+      90.0,
+      60.0
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "efd71b585ac455cec6f5c052051ee111cca547425718626b9afa93a16ce98000",
+    "expected_bounds": {
+      "center": [
+        2690.0,
+        2050.0,
+        80.00000000000001
+      ],
+      "extent": [
+        216.6313509461097,
+        250.0,
+        125.21650635094608
+      ]
+    }
+  },
+  {
+    "name": "BP_Wall_C_9",
+    "location": [
+      2800.0,
+      -60.0,
+      80.0
+    ],
+    "rotation": [
+      0.0,
+      90.0,
+      60.0
+    ],
+    "scale": [
+      0.25,
+      0.25,
+      0.25
+    ],
+    "box_instance_overrides": false,
+    "export_sha256": "14b512a5a673df203de04a505fcc7bdcc82fef4a8becb6775b6b17a7919c2927",
+    "expected_bounds": {
+      "center": [
+        2800.0,
+        -60.0,
+        80.00000000000001
+      ],
+      "extent": [
+        216.6313509461097,
+        250.0,
+        125.21650635094608
+      ]
+    }
+  }
+]

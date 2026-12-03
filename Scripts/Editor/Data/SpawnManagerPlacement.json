@@ -1,0 +1,160 @@
+{
+  "source": "Original map placement inspection; no map is loaded by this fixture generation",
+  "points": [
+    {
+      "source_name": "BP_MovePoint_C_1",
+      "location": [
+        2520.0,
+        1500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_3",
+      "location": [
+        2720.0,
+        500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_5",
+      "location": [
+        2520.0,
+        -1500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_7",
+      "location": [
+        2720.0,
+        -500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_0",
+      "location": [
+        2320.0,
+        -2500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_2",
+      "location": [
+        2320.0,
+        2500.0,
+        100.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_4",
+      "location": [
+        2550.0,
+        -1990.0,
+        230.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_6",
+      "location": [
+        2660.0,
+        -990.0,
+        230.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_8",
+      "location": [
+        2660.0,
+        1020.0,
+        230.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_9",
+      "location": [
+        2550.0,
+        2070.0,
+        230.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_name": "BP_MovePoint_C_10",
+      "location": [
+        2660.0,
+        -40.0,
+        230.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "manager": {
+    "location": [
+      4850.0,
+      -30.0,
+      880.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
