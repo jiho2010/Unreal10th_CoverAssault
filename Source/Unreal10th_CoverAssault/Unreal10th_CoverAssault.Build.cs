@@ -9,5 +9,7 @@ public class Unreal10th_CoverAssault : ModuleRules
             "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "UMG", "AIModule"
         });
         PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "NavigationSystem" });
+        if (Target.bBuildEditor)
+            PrivateDependencyModuleNames.AddRange(new[] { "UnrealEd", "UMGEditor", "KismetCompiler", "AssetRegistry" });
     }
 }

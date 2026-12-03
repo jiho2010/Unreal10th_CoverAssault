@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CAMainMapCoversPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-MainMapCoversPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/MainMapCoversPIE.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='pie', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -41,7 +41,7 @@ def next_phase(name, t):
 def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
-def health(a):return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+def health(a):return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 def tick(delta):
     try:
         if time.monotonic()-state['started']>120:raise TimeoutError('MainMap cover watchdog: '+state['phase'])
@@ -51,12 +51,12 @@ def tick(delta):
         if phase=='pie':
             if t<.2:return
             player=unreal.GameplayStatics.get_player_character(world,0)
-            if not isinstance(player,unreal.CAPlayerCharacter):return
-            covers=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMainMapCoverActor)
+            if not isinstance(player,unreal.PlayerCharacter):return
+            covers=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MainMapCoverActor)
             if len(covers)!=3:return
             state['player']=player;state['component']=player.get_editor_property('cover_component');state['covers']=sorted(covers,key=lambda a:a.get_actor_label());state['index']=0
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAWall))==7,'Actual map retains seven walls during PIE')
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMovePoint))==0 and len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CASpawnManager))==0,'Twelve remaining map actors are intentionally not restored yet')
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.Wall))==7,'Actual map retains seven walls during PIE')
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MovePoint))==0 and len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.SpawnManager))==0,'Twelve remaining map actors are intentionally not restored yet')
             next_phase('approach',t);return
         player=state['player'];component=state['component'];cover=state['covers'][state['index']];age=t-state['phase_time'];label=cover.get_actor_label()
         if phase=='approach':

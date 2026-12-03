@@ -22,7 +22,7 @@
     "auto_start": true,
     "spawn_interval": 0.5,
     "replenish": true,
-    "drone_class": "/Script/Unreal10th_CoverAssault.CAEnemyDrone",
+    "drone_class": "/Script/Unreal10th_CoverAssault.EnemyDrone",
     "actor_name": "CASpawnManager_0"
   },
   "existing_actors": {
@@ -7060,7 +7060,7 @@
     },
     "CAWall_0": {
       "name": "CAWall_0",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall",
       "location": [
         0.0,
@@ -7084,7 +7084,7 @@
     },
     "CAWall_1": {
       "name": "CAWall_1",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall3",
       "location": [
         2690.0,
@@ -7108,7 +7108,7 @@
     },
     "CAWall_2": {
       "name": "CAWall_2",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall2",
       "location": [
         80.0,
@@ -7132,7 +7132,7 @@
     },
     "CAWall_3": {
       "name": "CAWall_3",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall4",
       "location": [
         2800.0,
@@ -7156,7 +7156,7 @@
     },
     "CAWall_4": {
       "name": "CAWall_4",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall5",
       "location": [
         2800.0,
@@ -7180,7 +7180,7 @@
     },
     "CAWall_5": {
       "name": "CAWall_5",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall6",
       "location": [
         2690.0,
@@ -7204,7 +7204,7 @@
     },
     "CAWall_6": {
       "name": "CAWall_6",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall7",
       "location": [
         2800.0,
@@ -7228,7 +7228,7 @@
     },
     "CAMainMapCoverActor_0": {
       "name": "CAMainMapCoverActor_0",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover",
       "location": [
         200.0,
@@ -7252,7 +7252,7 @@
     },
     "CAMainMapCoverActor_1": {
       "name": "CAMainMapCoverActor_1",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover2",
       "location": [
         200.0,
@@ -7276,7 +7276,7 @@
     },
     "CAMainMapCoverActor_2": {
       "name": "CAMainMapCoverActor_2",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover3",
       "location": [
         200.0,
@@ -7300,7 +7300,7 @@
     },
     "CAMovePoint_0": {
       "name": "CAMovePoint_0",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint5",
       "location": [
         2320.0,
@@ -7324,7 +7324,7 @@
     },
     "CAMovePoint_1": {
       "name": "CAMovePoint_1",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint",
       "location": [
         2520.0,
@@ -7348,7 +7348,7 @@
     },
     "CAMovePoint_2": {
       "name": "CAMovePoint_2",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint11",
       "location": [
         2660.0,
@@ -7372,7 +7372,7 @@
     },
     "CAMovePoint_3": {
       "name": "CAMovePoint_3",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint6",
       "location": [
         2320.0,
@@ -7396,7 +7396,7 @@
     },
     "CAMovePoint_4": {
       "name": "CAMovePoint_4",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint2",
       "location": [
         2720.0,
@@ -7420,7 +7420,7 @@
     },
     "CAMovePoint_5": {
       "name": "CAMovePoint_5",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint7",
       "location": [
         2550.0,
@@ -7444,7 +7444,7 @@
     },
     "CAMovePoint_6": {
       "name": "CAMovePoint_6",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint3",
       "location": [
         2520.0,
@@ -7468,7 +7468,7 @@
     },
     "CAMovePoint_7": {
       "name": "CAMovePoint_7",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint8",
       "location": [
         2660.0,
@@ -7492,7 +7492,7 @@
     },
     "CAMovePoint_8": {
       "name": "CAMovePoint_8",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint4",
       "location": [
         2720.0,
@@ -7516,7 +7516,7 @@
     },
     "CAMovePoint_9": {
       "name": "CAMovePoint_9",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint9",
       "location": [
         2660.0,
@@ -7540,7 +7540,7 @@
     },
     "CAMovePoint_10": {
       "name": "CAMovePoint_10",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMovePoint",
+      "cls": "/Script/Unreal10th_CoverAssault.MovePoint",
       "label": "BP_MovePoint10",
       "location": [
         2550.0,

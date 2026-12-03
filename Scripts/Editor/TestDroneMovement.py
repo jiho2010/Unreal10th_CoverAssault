@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CADroneMovementReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-DroneMovementReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/DroneMovement.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -114,16 +114,16 @@ def tick(delta):
         if phase == 'delay':
             if age < .8:
                 return
-            check(move == unreal.CADroneMovementState.WAITING, 'Drone remains waiting before the original delay expires')
+            check(move == unreal.DroneMovementState.WAITING, 'Drone remains waiting before the original delay expires')
             check(xy(d.get_actor_location(), state['start_location']) < 1, 'Waiting does not move the drone horizontally')
             state['request_time'] = state['phase_time']
             next_phase('moving', t)
         elif phase == 'moving':
-            check(move != unreal.CADroneMovementState.FAILED, 'Navigation request does not fail on a valid floor') if move == unreal.CADroneMovementState.FAILED else None
-            if move == unreal.CADroneMovementState.MOVING and not state.get('observed_moving'):
+            check(move != unreal.DroneMovementState.FAILED, 'Navigation request does not fail on a valid floor') if move == unreal.DroneMovementState.FAILED else None
+            if move == unreal.DroneMovementState.MOVING and not state.get('observed_moving'):
                 state['observed_moving'] = True
                 check(t-state['request_time'] >= 1.45, 'Navigation starts after the original initial delay')
-            if move != unreal.CADroneMovementState.ARRIVED:
+            if move != unreal.DroneMovementState.ARRIVED:
                 if age > 12:
                     raise TimeoutError('Drone failed to reach the navigation goal')
                 return
@@ -148,7 +148,7 @@ def tick(delta):
         elif phase == 'outside':
             if age < .5:
                 return
-            check(move == unreal.CADroneMovementState.FAILED and not d.is_arrived(), 'Unprojectable goal reports failure rather than arrival')
+            check(move == unreal.DroneMovementState.FAILED and not d.is_arrived(), 'Unprojectable goal reports failure rather than arrival')
             check(d.assign_move_point(actors['goal']), 'Failed movement can be explicitly retried')
             next_phase('retry', t)
         elif phase == 'retry':
@@ -164,7 +164,7 @@ def tick(delta):
             if age < 1.8:
                 return
             other = actors['target_drone']
-            check(other.get_movement_state() == unreal.CADroneMovementState.FAILED, 'Destroyed target cancels waiting movement')
+            check(other.get_movement_state() == unreal.DroneMovementState.FAILED, 'Destroyed target cancels waiting movement')
             check(xy(other.get_actor_location(), state['other_location']) < 1, 'Canceled delay never starts movement later')
             missing = actors['no_controller']
             check(missing.get_controller() is None, 'Missing-controller test has no automatic AI controller')
@@ -175,11 +175,11 @@ def tick(delta):
             if age < .4:
                 return
             missing = actors['no_controller']
-            check(missing.get_movement_state() == unreal.CADroneMovementState.FAILED and not missing.is_arrived(), 'Missing controller fails safely')
+            check(missing.get_movement_state() == unreal.DroneMovementState.FAILED and not missing.is_arrived(), 'Missing controller fails safely')
             check(d.assign_move_point(actors['back']), 'Longer valid request starts for interruption test')
             next_phase('abort', t)
         elif phase == 'abort':
-            if move != unreal.CADroneMovementState.MOVING:
+            if move != unreal.DroneMovementState.MOVING:
                 if age > 4:
                     raise TimeoutError('Interruption request never started')
                 return
@@ -188,7 +188,7 @@ def tick(delta):
         elif phase == 'aborted':
             if age < .3:
                 return
-            check(move == unreal.CADroneMovementState.FAILED and not d.is_arrived(), 'Aborted request is not reported as arrival')
+            check(move == unreal.DroneMovementState.FAILED and not d.is_arrived(), 'Aborted request is not reported as arrival')
             check(math.hypot(d.get_velocity().x, d.get_velocity().y) < 1, 'Aborted request stops velocity')
             missing = actors['no_controller']
             missing.set_editor_property('initial_move_delay', 1.5)
@@ -225,9 +225,9 @@ try:
     subsystem.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(-1400, -1400, 150))
     actors = {}
     for key, location in dict(goal=(900,0,0), back=(-900,0,0), far=(6000,0,0), destroy_goal=(900,600,0)).items():
-        actors[key] = subsystem.spawn_actor_from_class(unreal.CAMovePoint, unreal.Vector(*location))
+        actors[key] = subsystem.spawn_actor_from_class(unreal.MovePoint, unreal.Vector(*location))
     for key, location in dict(drone=(0,0,80), target_drone=(0,600,80), no_controller=(0,-600,80)).items():
-        actors[key] = subsystem.spawn_actor_from_class(unreal.CAEnemyDrone, unreal.Vector(*location))
+        actors[key] = subsystem.spawn_actor_from_class(unreal.EnemyDrone, unreal.Vector(*location))
     actors['no_controller'].set_editor_property('auto_possess_ai', unreal.AutoPossessAI.DISABLED)
     state['names'] = {key: actor.get_name() for key, actor in actors.items()}
     unreal.SystemLibrary.execute_console_command(world, 'RebuildNavigation')

@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CADroneAttackReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-DroneAttackReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/DroneAttack.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def health(a):
-    return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+    return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 
 def spawn(world, cls, location, rotation=unreal.Rotator()):
     transform=unreal.Transform(location=unreal.Vector(*location), rotation=rotation)
@@ -100,8 +100,8 @@ def tick(delta):
         a=state['actors'];d=a['drone'];age=t-state['phase_time']
         if phase in ('moving','attack'):
             if phase=='moving':
-                check(not d.can_attack() and d.get_shots_fired()==0,'No attacks during walking') if d.get_movement_state()==unreal.CADroneMovementState.MOVING and not state.get('walking_checked') else None
-                if d.get_movement_state()==unreal.CADroneMovementState.MOVING:state['walking_checked']=True
+                check(not d.can_attack() and d.get_shots_fired()==0,'No attacks during walking') if d.get_movement_state()==unreal.DroneMovementState.MOVING and not state.get('walking_checked') else None
+                if d.get_movement_state()==unreal.DroneMovementState.MOVING:state['walking_checked']=True
                 if not d.is_arrived():
                     if age>15:raise TimeoutError('Drone did not arrive')
                     return
@@ -121,7 +121,7 @@ def tick(delta):
                 report['shot_times'].append(t)
                 if count==1:
                     check(2.95<=arrival_age<=3.15,'First shot waits three seconds after arrival')
-                    bullets=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAEnemyBullet)
+                    bullets=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.EnemyBullet)
                     check(len(bullets)==1,'One first projectile exists')
                     b=bullets[0];state['first_bullet']=b.get_name()
                     mesh=d.get_component_by_class(unreal.SkeletalMeshComponent)
@@ -155,9 +155,9 @@ def tick(delta):
             check(d.get_shots_fired()==4 and not d.can_attack(),'Missing target cancels attack without firing')
             state['destroyed']=d.get_name();d.destroy_actor()
             # Isolated projectile lanes above the floor, away from the combat actors.
-            target=spawn(world,unreal.CAPlayerCharacter,(0,1000,90));a['target']=target
-            b=spawn(world,unreal.CAEnemyBullet,(-500,1000,90));state['hit_bullet']=b.get_name()
-            life=spawn(world,unreal.CAEnemyBullet,(-1000,0,2000));state['life_bullet']=life.get_name();state['life_start']=life.get_actor_location()
+            target=spawn(world,unreal.PlayerCharacter,(0,1000,90));a['target']=target
+            b=spawn(world,unreal.EnemyBullet,(-500,1000,90));state['hit_bullet']=b.get_name()
+            life=spawn(world,unreal.EnemyBullet,(-1000,0,2000));state['life_bullet']=life.get_name();state['life_start']=life.get_actor_location()
             pm=life.get_component_by_class(unreal.ProjectileMovementComponent)
             cap=life.get_component_by_class(unreal.CapsuleComponent)
             check(abs(life.get_editor_property('damage')-10)<.001 and abs(life.get_life_span()-5)<.1,'Original damage and five second lifespan')
@@ -175,9 +175,9 @@ def tick(delta):
             life=current(world,state['life_bullet']);check(life is not None,'Unhit projectile survives before lifespan')
             pos=life.get_actor_location();start=state['life_start']
             check(abs(pos.z-start.z)<.01 and abs(pos.y-start.y)<.01 and abs((pos.x-start.x)-age*1000)<40,'Projectile travels straight with zero gravity')
-            cover=spawn(world,unreal.CACoverActor,(0,500,0));a['cover']=cover
+            cover=spawn(world,unreal.CoverActor,(0,500,0));a['cover']=cover
             # Exercise the current cover setup as shipped; no collision override in this test.
-            b=spawn(world,unreal.CAEnemyBullet,(-500,500,80));state['cover_bullet']=b.get_name()
+            b=spawn(world,unreal.EnemyBullet,(-500,500,80));state['cover_bullet']=b.get_name()
             next_phase('cover',t)
         elif phase=='cover':
             if age<.8:return
@@ -203,7 +203,7 @@ try:
     floor=sub.spawn_actor_from_class(unreal.StaticMeshActor,unreal.Vector(0,0,-10));floor.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(unreal.load_asset('/Engine/BasicShapes/Cube'));floor.set_actor_scale3d(unreal.Vector(40,40,.2))
     bounds=sub.spawn_actor_from_class(unreal.NavMeshBoundsVolume,unreal.Vector(0,0,150));bounds.set_actor_scale3d(unreal.Vector(10,10,3))
     sub.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(-1400,-1400,150))
-    actors={'drone':sub.spawn_actor_from_class(unreal.CAEnemyDrone,unreal.Vector(0,0,80)), 'goal':sub.spawn_actor_from_class(unreal.CAMovePoint,unreal.Vector(900,0,0)), 'player':sub.spawn_actor_from_class(unreal.CAPlayerCharacter,unreal.Vector(0,-1200,90))}
+    actors={'drone':sub.spawn_actor_from_class(unreal.EnemyDrone,unreal.Vector(0,0,80)), 'goal':sub.spawn_actor_from_class(unreal.MovePoint,unreal.Vector(900,0,0)), 'player':sub.spawn_actor_from_class(unreal.PlayerCharacter,unreal.Vector(0,-1200,90))}
     state['names']={k:a.get_name() for k,a in actors.items()};report['shot_times']=[]
     unreal.SystemLibrary.execute_console_command(world,'RebuildNavigation')
     handle=unreal.register_slate_post_tick_callback(tick);state['started']=time.monotonic()

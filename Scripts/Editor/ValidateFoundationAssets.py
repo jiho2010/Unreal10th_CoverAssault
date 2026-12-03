@@ -8,11 +8,11 @@ controller = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAPlayerControl
 mode = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAGameMode')
 cdo = unreal.get_default_object(player.generated_class())
 mesh = cdo.get_component_by_class(unreal.SkeletalMeshComponent)
-health = cdo.get_component_by_class(unreal.CAHealthComponent)
+health = cdo.get_component_by_class(unreal.HealthComponent)
 checks = {
-    'player_native_base': isinstance(cdo, unreal.CAPlayerCharacter),
+    'player_native_base': isinstance(cdo, unreal.PlayerCharacter),
     'player_health_component': health is not None and health.get_editor_property('maximum_health') == 100,
-    'player_has_no_life_component': cdo.get_component_by_class(unreal.CAPlayerLifeComponent) is None,
+    'player_has_no_life_component': cdo.get_component_by_class(unreal.PlayerLifeComponent) is None,
     'mesh_persisted': mesh.get_skeletal_mesh_asset() is not None,
     'animation_persisted': mesh.get_editor_property('anim_class') is not None,
     'input_assets_persisted': all(cdo.get_editor_property(k) is not None for k in

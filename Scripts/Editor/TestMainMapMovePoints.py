@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CAMainMapMovePointsPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-MainMapMovePointsPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/MainMapMovePointsPIE.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='pie', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -47,7 +47,7 @@ from MainMapCoverCommon import compare_vec
 f=json.loads((Path(__file__).resolve().parent/'Data/MainMapMovePointIntegration.json').read_text(encoding='utf-8'))
 def vals(v,keys):return [float(getattr(v,k)) for k in keys]
 def validate_point(a,row):
- assert isinstance(a,unreal.CAMovePoint)
+ assert isinstance(a,unreal.MovePoint)
  assert compare_vec(vals(a.get_actor_location(),('x','y','z')),row['location'])
  assert compare_vec(vals(a.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],True)
  assert compare_vec(vals(a.get_actor_scale3d(),('x','y','z')),row['scale'])
@@ -61,17 +61,17 @@ def tick(delta):
         if time.monotonic()-state['started']>90:raise TimeoutError('Point PIE startup watchdog')
         world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
         if not world or unreal.GameplayStatics.get_time_seconds(world)<.25:return
-        points=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMovePoint)
+        points=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MovePoint)
         if len(points)!=11:return
         check(True,'Actual MainMap contains eleven runtime move points')
         for row in f['points']:
             matches=[a for a in points if row['tag'] in [str(t) for t in a.get_editor_property('tags')]]
             check(len(matches)==1,row['source_name']+' has one native runtime actor')
             check(validate_point(matches[0],row),row['source_name']+' original transform, target, CanSpawn and free state')
-        check(not unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CASpawnManager),'Spawn manager intentionally not restored')
-        check(not unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAEnemyDrone),'No drones generated in this stage')
-        check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAWall))==7,'Seven walls retained')
-        check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMainMapCoverActor))==3,'Three covers retained')
+        check(not unreal.GameplayStatics.get_all_actors_of_class(world,unreal.SpawnManager),'Spawn manager intentionally not restored')
+        check(not unreal.GameplayStatics.get_all_actors_of_class(world,unreal.EnemyDrone),'No drones generated in this stage')
+        check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.Wall))==7,'Seven walls retained')
+        check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MainMapCoverActor))==3,'Three covers retained')
         check(state['hash']==hashlib.sha256(state['mapfile'].read_bytes()).hexdigest(),'Runtime validation does not save map')
         next_phase('done',0);finish()
     except Exception:

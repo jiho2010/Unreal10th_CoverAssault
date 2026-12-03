@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CADroneHealthReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-DroneHealthReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/DroneHealth.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def health(a):
-    return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+    return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 
 def spawn(world, cls, location, rotation=unreal.Rotator()):
     transform=unreal.Transform(location=unreal.Vector(*location), rotation=rotation)
@@ -100,10 +100,10 @@ def tick(delta):
             state['actors']=a
             check(a['manager'].start_initial_spawning(),'One point manager creates initial drone')
             d=a['goal'].get_current_drone();a['drone']=d;state['drone_name']=d.get_name()
-            check(isinstance(d,unreal.CAEnemyDrone),'Manager creates native drone')
+            check(isinstance(d,unreal.EnemyDrone),'Manager creates native drone')
             check(health(d)==100 and not d.is_dead(),'Original initial health is one hundred')
             w=d.get_component_by_class(unreal.WidgetComponent);state['widget']=bar(d)
-            check(isinstance(state['widget'],unreal.CAHealthBarWidget),'Native health bar widget initialized')
+            check(isinstance(state['widget'],unreal.HealthBarWidget),'Native health bar widget initialized')
             check(abs(state['widget'].get_health_percent()-1)<.001,'Initial health bar is full')
             color=state['widget'].get_fill_color()
             check(abs(color.r-1)<.001 and abs(color.g)<.001 and abs(color.b)<.001,'Original red health bar fill')
@@ -115,24 +115,24 @@ def tick(delta):
             damage(world,d,5)
             check(health(d)==95 and not d.is_dead(),'Generic ApplyDamage reduces drone health')
             check(abs(bar(d).get_health_percent()-.95)<.001,'Health change updates bar immediately')
-            d.get_component_by_class(unreal.CAHealthComponent).reset_health()
+            d.get_component_by_class(unreal.HealthComponent).reset_health()
             check(health(d)==100 and bar(d).get_health_percent()==1,'Fixture reset restores full health and display')
             # Extra actors are spawned after the manager snapshots the single initial point.
-            p=spawn(world,unreal.CAMovePoint,(900,600,0));wait=spawn(world,unreal.CAEnemyDrone,(0,600,80))
+            p=spawn(world,unreal.MovePoint,(900,600,0));wait=spawn(world,unreal.EnemyDrone,(0,600,80))
             check(bind(wait,p),'Waiting drone owns its point')
-            check(wait.get_movement_state()==unreal.CADroneMovementState.WAITING,'Waiting death test has active initial delay')
+            check(wait.get_movement_state()==unreal.DroneMovementState.WAITING,'Waiting death test has active initial delay')
             state['waiting_name']=wait.get_name();a['waiting_point']=p
             damage(world,wait,100)
             check(current(world,state['waiting_name']) is None,'Lethal waiting damage removes drone immediately')
             check(not p.is_occupied() and p.get_current_drone() is None,'Waiting death returns point immediately')
-            p2=spawn(world,unreal.CAMovePoint,(900,-600,0));moving=spawn(world,unreal.CAEnemyDrone,(0,-600,80));moving.set_editor_property('initial_move_delay',.05)
+            p2=spawn(world,unreal.MovePoint,(900,-600,0));moving=spawn(world,unreal.EnemyDrone,(0,-600,80));moving.set_editor_property('initial_move_delay',.05)
             check(bind(moving,p2),'Moving death fixture owns its point')
             a['moving']=moving;a['moving_point']=p2;state['moving_name']=moving.get_name()
             next_phase('moving',t);return
         a=state['actors'];d=a['drone'];age=t-state['phase_time']
         if phase=='moving':
             moving=a['moving']
-            if moving.get_movement_state()==unreal.CADroneMovementState.MOVING and not state.get('moving_killed'):
+            if moving.get_movement_state()==unreal.DroneMovementState.MOVING and not state.get('moving_killed'):
                 check(True,'Actual movement observed before lethal damage')
                 damage(world,moving,150)
                 check(current(world,state['moving_name']) is None,'Overkill removes navigating drone immediately')
@@ -177,9 +177,9 @@ def tick(delta):
             check(current(world,state['drone_name']) is None,'Killed drone stays removed beyond burst and movement deadlines')
             check(a['manager'].get_total_spawned_count()==1 and a['manager'].get_active_drone_count()==0,'Initial manager does not replenish deaths in this stage')
             check(not a['goal'].is_occupied() and a['goal'].get_current_drone() is None,'Point stays free after delayed callbacks')
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAEnemyBullet))==0,'Existing projectiles finish without new dead-drone shots')
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAEnemyDrone))==0,'All three lethal scenarios remain destroyed')
-            cover=spawn(world,unreal.CACoverActor,(-900,900,0));cw=cover.get_component_by_class(unreal.WidgetComponent).get_user_widget_object();col=cw.get_fill_color()
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.EnemyBullet))==0,'Existing projectiles finish without new dead-drone shots')
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.EnemyDrone))==0,'All three lethal scenarios remain destroyed')
+            cover=spawn(world,unreal.CoverActor,(-900,900,0));cw=cover.get_component_by_class(unreal.WidgetComponent).get_user_widget_object();col=cw.get_fill_color()
             check(abs(col.r-.704348)<.0001 and abs(col.g-.451776)<.0001 and abs(col.b)<.001,'Shared widget retains original gold cover tint')
             damage(world,cover,100)
             check(abs(cw.get_health_percent()-.8)<.001,'Cover health display still updates after widget reuse')
@@ -197,7 +197,7 @@ try:
     floor=sub.spawn_actor_from_class(unreal.StaticMeshActor,unreal.Vector(0,0,-10));floor.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(unreal.load_asset('/Engine/BasicShapes/Cube'));floor.set_actor_scale3d(unreal.Vector(40,40,.2))
     bounds=sub.spawn_actor_from_class(unreal.NavMeshBoundsVolume,unreal.Vector(0,0,150));bounds.set_actor_scale3d(unreal.Vector(10,10,3))
     sub.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(-1400,-1400,150))
-    a={'goal':sub.spawn_actor_from_class(unreal.CAMovePoint,unreal.Vector(900,0,0)),'manager':sub.spawn_actor_from_class(unreal.CASpawnManager,unreal.Vector(0,0,80)),'player':sub.spawn_actor_from_class(unreal.CAPlayerCharacter,unreal.Vector(0,-1200,90))}
+    a={'goal':sub.spawn_actor_from_class(unreal.MovePoint,unreal.Vector(900,0,0)),'manager':sub.spawn_actor_from_class(unreal.SpawnManager,unreal.Vector(0,0,80)),'player':sub.spawn_actor_from_class(unreal.PlayerCharacter,unreal.Vector(0,-1200,90))}
     a['manager'].set_editor_property('auto_start_initial_spawn',False)
     a['manager'].set_editor_property('replenish_on_death',False)
     state['names']={k:v.get_name() for k,v in a.items()}

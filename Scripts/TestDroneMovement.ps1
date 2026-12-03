@@ -18,7 +18,7 @@ $resultFile = Join-Path $review 'DroneMovement.json'
 if (Test-Path -LiteralPath $resultFile) { throw 'Use a fresh report directory to avoid stale results' }
 $editorArgs = @(('"' + $project + '"'), '-NullRHI', '-unattended', '-NoSplash', '-nosound', '-nop4',
     '-DisablePlugins=AllToolsets,ModelContextProtocol', '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities',
-    ('-ExecutePythonScript="' + $script + '"'), ('-CADroneMovementReport="' + $resultFile + '"'),
+    ('-ExecutePythonScript="' + $script + '"'), ('-DroneMovementReport="' + $resultFile + '"'),
     ('-abslog="' + (Join-Path $review 'Editor.log') + '"'))
 $process = Start-Process -FilePath (Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList $editorArgs -WindowStyle Hidden -PassThru
 $clock = [Diagnostics.Stopwatch]::StartNew()

@@ -2,7 +2,7 @@ import unreal, json, time, re, traceback, hashlib
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match=re.search(r'-CAMainMapCombatReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
+match=re.search(r'-MainMapCombatReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
 output=Path(match.group(1) or match.group(2))
 report=dict(checks=[],errors=[],trace=[],scene_saved=False,test_controls=['Initial player damage immunity until all eleven arrive','Stop ten other drones after initial natural attack observation','Clear in-flight bullets between isolated phases','Runtime player positioning and temporary rifle camera only; no saved actors or navigation settings changed'])
 state=dict(phase='pie',started=time.monotonic(),phase_time=0.)
@@ -14,11 +14,11 @@ def check(ok,name):
     unreal.log('CA_MAIN_COMBAT '+('PASS ' if ok else 'FAIL ')+name)
     if not ok:raise AssertionError(name)
 
-def health(a):return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+def health(a):return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 def actors(world,cls):return list(unreal.GameplayStatics.get_all_actors_of_class(world,cls))
 def current(world,name):return next((a for a in actors(world,unreal.Actor) if a.get_name()==name),None)
 def clear_bullets(world):
-    for a in actors(world,unreal.CAEnemyBullet):a.destroy_actor()
+    for a in actors(world,unreal.EnemyBullet):a.destroy_actor()
 def next_phase(name,t):
     state.update(phase=name,phase_time=t)
     report['trace'].append(dict(phase=name,game_time=t))
@@ -43,16 +43,16 @@ def tick(delta):
         if time.monotonic()-state['started']>180:raise TimeoutError('MainMap combat watchdog: '+state['phase'])
         world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
         if not world:return
-        t=unreal.GameplayStatics.get_time_seconds(world);phase=state['phase'];live=actors(world,unreal.CAEnemyDrone)
+        t=unreal.GameplayStatics.get_time_seconds(world);phase=state['phase'];live=actors(world,unreal.EnemyDrone)
         if phase=='pie':
             player=unreal.GameplayStatics.get_player_character(world,0)
             if player:player.set_editor_property('can_be_damaged',False)
             if t<.2:return
-            managers=actors(world,unreal.CASpawnManager);points=actors(world,unreal.CAMovePoint);covers=actors(world,unreal.CAMainMapCoverActor)
-            check(isinstance(player,unreal.CAPlayerCharacter),'Actual map native player')
-            check(len(managers)==1 and len(points)==11 and len(covers)==3 and len(actors(world,unreal.CAWall))==7,'Actual map retains manager, eleven points, three covers and seven walls')
+            managers=actors(world,unreal.SpawnManager);points=actors(world,unreal.MovePoint);covers=actors(world,unreal.MainMapCoverActor)
+            check(isinstance(player,unreal.PlayerCharacter),'Actual map native player')
+            check(len(managers)==1 and len(points)==11 and len(covers)==3 and len(actors(world,unreal.Wall))==7,'Actual map retains manager, eleven points, three covers and seven walls')
             pc=unreal.GameplayStatics.get_player_controller(world,0);hud=pc.get_hud()
-            check(isinstance(hud,unreal.CAHUD),'Current native HUD is active')
+            check(isinstance(hud,unreal.MainHUD),'Current native HUD is active')
             state.update(player=player,manager=managers[0],points=points,covers=covers,pc=pc,hud=hud,mode=unreal.GameplayStatics.get_game_mode(world))
             counts(0);next_phase('arrivals',t);return
         player=state['player'];manager=state['manager'];age=t-state['phase_time']
@@ -119,16 +119,16 @@ def tick(delta):
             check(current(world,state['target_name']) is None,'Twentieth actual rifle round destroys target')
             counts(1)
             point=state['point'];replacement=point.get_current_drone()
-            check(isinstance(replacement,unreal.CAEnemyDrone) and replacement.get_name()!=state['target_name'],'Same point immediately owns a different replacement')
+            check(isinstance(replacement,unreal.EnemyDrone) and replacement.get_name()!=state['target_name'],'Same point immediately owns a different replacement')
             check(manager.get_total_spawned_count()==state['total_before']+1 and manager.get_replacement_spawned_count()==state['replacements_before']+1,'Exactly one replacement generated on lethal hit')
-            check(manager.get_active_drone_count()==11 and len(actors(world,unreal.CAEnemyDrone))==11,'Eleven active drones after replacement')
+            check(manager.get_active_drone_count()==11 and len(actors(world,unreal.EnemyDrone))==11,'Eleven active drones after replacement')
             check(state['weapon'].get_ammo()==30,'Twenty rounds consumed exactly twenty ammo')
             check(health(replacement)==100 and replacement.get_move_point()==point,'Replacement health and bidirectional assignment correct')
-            check(replacement.get_movement_state()==unreal.CADroneMovementState.WAITING,'Replacement retains initial movement delay')
+            check(replacement.get_movement_state()==unreal.DroneMovementState.WAITING,'Replacement retains initial movement delay')
             state.update(replacement=replacement,replacement_name=replacement.get_name());next_phase('replacement_move',t)
         elif phase=='replacement_move':
             d=state['replacement']
-            if d.get_movement_state()==unreal.CADroneMovementState.MOVING:state['replacement_moved']=True
+            if d.get_movement_state()==unreal.DroneMovementState.MOVING:state['replacement_moved']=True
             if not d.is_arrived():
                 if age>60:raise TimeoutError('Replacement navigation failed: '+str(d.get_movement_state()))
                 return

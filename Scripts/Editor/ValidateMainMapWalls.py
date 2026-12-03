@@ -1,7 +1,7 @@
 import unreal,json,pathlib,hashlib,traceback,re
 T=pathlib.Path(__file__).resolve().parents[2]
 f=json.loads((T/'Scripts/Editor/Data/MainMapWallIntegration.json').read_text(encoding='utf-8'))
-match=re.search(r'-CAMainMapWallsReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
+match=re.search(r'-MainMapWallsReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
 out=pathlib.Path((match.group(1) or match.group(2)) if match else str(T/'Saved/Validation/MainMapWalls.json'))
 r={'success':False,'errors':[],'environment':[],'walls':[],'map_saved':False}
 def vals(v,names):return [float(getattr(v,n)) for n in names]
@@ -29,7 +29,7 @@ try:
  for row in f['walls']:
   item={'source_name':row['name'],'passed':False};r['walls'].append(item)
   matches=bytag.get(row['source_tag'],[]);assert len(matches)==1,'Missing or duplicate source tag '+row['name']
-  a=matches[0];assert isinstance(a,unreal.CAWall) and a.get_name()==row['actor_name'] and a.get_actor_label()==row['label']
+  a=matches[0];assert isinstance(a,unreal.Wall) and a.get_name()==row['actor_name'] and a.get_actor_label()==row['label']
   for actual,expected,key in [(vals(a.get_actor_location(),('x','y','z')),row['location'],'location'),(vals(a.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],'rotation'),(vals(a.get_actor_scale3d(),('x','y','z')),row['scale'],'scale')]:
    assert all(abs((x-y+180)%360-180 if key=='rotation' else x-y)<.001 for x,y in zip(actual,expected)),row['name']+' '+key
   center,extent=a.get_actor_bounds(False);assert (center-unreal.Vector(*row['expected_bounds']['center'])).length()<.2 and (extent-unreal.Vector(*row['expected_bounds']['extent'])).length()<.2
@@ -41,7 +41,7 @@ try:
   item.update(passed=True,actor_name=a.get_name())
  settings=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.WorldSettings)[0];mode=settings.get_editor_property('default_game_mode')
  assert (mode.get_path_name() if mode else None)==f['default_game_mode'],'Game mode override changed'
- r['total_actors']=len(actors);r['native_walls']=sum(isinstance(a,unreal.CAWall) for a in actors)
+ r['total_actors']=len(actors);r['native_walls']=sum(isinstance(a,unreal.Wall) for a in actors)
  r['environment_passed']=sum(a['passed'] for a in r['environment']);r['walls_passed']=sum(a['passed'] for a in r['walls'])
  r['pending_original_actor_tags']=[tag for tag in f['required_actor_tags'] if tag not in bytag]
  r['map_sha256']=hashlib.sha256(mapfile.read_bytes()).hexdigest();r['map_hash_unchanged']=before==r['map_sha256'];assert r['map_hash_unchanged']

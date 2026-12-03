@@ -34,7 +34,7 @@ $report = Get-Content -LiteralPath (Join-Path $reportRoot 'index.json') -Raw | C
 if ($report.failed -ne 0 -or $report.succeeded -ne 3) { throw 'Unexpected life test report' }
 
 $smokeLog = Join-Path $validation 'FoundationSmoke.log'
-& $editor $project '/Game/CoverAssault/Maps/L_CAPrototype' @shared '-game' '-RenderOffscreen' '-CAFoundationSmoke' *> $smokeLog
+& $editor $project '/Game/CoverAssault/Maps/L_CAPrototype' @shared '-game' '-RenderOffscreen' '-FoundationSmoke' *> $smokeLog
 if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $smokeLog -SimpleMatch 'CA_SMOKE_RESULT=PASSED')) {
     throw "Runtime integration check failed: $smokeLog"
 }
@@ -46,5 +46,5 @@ New-Item -ItemType Directory -Path $review -Force | Out-Null
 foreach ($name in @('FoundationAssetReload.json', 'FoundationAssetReload.log', 'FoundationUnitTests.log', 'FoundationSmoke.log')) {
     Copy-Item -LiteralPath (Join-Path $validation $name) -Destination (Join-Path $review $name) -Force
 }
-Copy-Item -LiteralPath (Join-Path $projectRoot 'Saved\CAFoundationSmoke.txt') -Destination (Join-Path $review 'CAFoundationSmoke.txt') -Force
+Copy-Item -LiteralPath (Join-Path $projectRoot 'Saved\FoundationSmoke.txt') -Destination (Join-Path $review 'FoundationSmoke.txt') -Force
 Copy-Item -LiteralPath (Join-Path $reportRoot 'index.json') -Destination (Join-Path $review 'AutomationReport.json') -Force

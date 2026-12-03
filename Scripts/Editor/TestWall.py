@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CAWallReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-WallReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/Wall.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def health(a):
-    return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+    return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 
 def spawn(world, cls, location, rotation=unreal.Rotator()):
     transform=unreal.Transform(location=unreal.Vector(*location), rotation=rotation)
@@ -118,7 +118,7 @@ def tick(delta):
             if age<.3:return
             check(a['shooter'].get_weapon().try_fire(),'Real camera based rifle trace fires across wall')
             check(health(a['target'])==95,'Rifle trace ignores wall and hits pawn behind it')
-            bullet=spawn(world,unreal.CAEnemyBullet,(700,-500,90),unreal.Rotator(pitch=0,yaw=90,roll=0));state['bullet_name']=bullet.get_name()
+            bullet=spawn(world,unreal.EnemyBullet,(700,-500,90),unreal.Rotator(pitch=0,yaw=90,roll=0));state['bullet_name']=bullet.get_name()
             next_phase('projectile_crossing',t)
         elif phase=='projectile_crossing':
             if age<.6:return
@@ -132,7 +132,7 @@ def tick(delta):
             next_phase('navigation_move',t)
         elif phase=='navigation_move':
             d=a['drone'];loc=d.get_actor_location()
-            if d.get_movement_state()==unreal.CADroneMovementState.MOVING:state['observed_moving']=True
+            if d.get_movement_state()==unreal.DroneMovementState.MOVING:state['observed_moving']=True
             state['max_drone_x']=max(state.get('max_drone_x',0),abs(loc.x))
             if not d.is_arrived():
                 if age>18:raise TimeoutError('Drone could not travel around wall')
@@ -162,14 +162,14 @@ try:
     # Confirm all seven exported placements without touching the imported map.
     data=json.loads((Path(__file__).parent/'Data/WallPlacement.json').read_text(encoding='utf-8'))
     for row in data:
-        pitch,yaw,roll=row['rotation'];w=sub.spawn_actor_from_class(unreal.CAWall,unreal.Vector(*row['location']),unreal.Rotator(pitch=pitch,yaw=yaw,roll=roll));w.set_actor_scale3d(unreal.Vector(*row['scale']))
+        pitch,yaw,roll=row['rotation'];w=sub.spawn_actor_from_class(unreal.Wall,unreal.Vector(*row['location']),unreal.Rotator(pitch=pitch,yaw=yaw,roll=roll));w.set_actor_scale3d(unreal.Vector(*row['scale']))
         center,extent=w.get_actor_bounds(False)
         check((center-unreal.Vector(*row['expected_bounds']['center'])).length()<.2 and (extent-unreal.Vector(*row['expected_bounds']['extent'])).length()<.2,'Original placement bounds match '+row['name'])
         w.destroy_actor()
     floor=sub.spawn_actor_from_class(unreal.StaticMeshActor,unreal.Vector(0,0,-10));floor.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(unreal.load_asset('/Engine/BasicShapes/Cube'));floor.set_actor_scale3d(unreal.Vector(60,60,.2))
     bounds=sub.spawn_actor_from_class(unreal.NavMeshBoundsVolume,unreal.Vector(0,0,150));bounds.set_actor_scale3d(unreal.Vector(20,20,4))
     sub.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(-1800,-1800,150))
-    a={'wall':sub.spawn_actor_from_class(unreal.CAWall,unreal.Vector()),'drone':sub.spawn_actor_from_class(unreal.CAEnemyDrone,unreal.Vector(0,-700,80)),'goal':sub.spawn_actor_from_class(unreal.CAMovePoint,unreal.Vector(0,700,0)),'shooter':sub.spawn_actor_from_class(unreal.CAPlayerCharacter,unreal.Vector(-700,-400,90)),'target':sub.spawn_actor_from_class(unreal.CAPlayerCharacter,unreal.Vector(700,600,90)),'camera':sub.spawn_actor_from_class(unreal.CameraActor,unreal.Vector(700,-600,90),unreal.Rotator(pitch=0,yaw=90,roll=0))}
+    a={'wall':sub.spawn_actor_from_class(unreal.Wall,unreal.Vector()),'drone':sub.spawn_actor_from_class(unreal.EnemyDrone,unreal.Vector(0,-700,80)),'goal':sub.spawn_actor_from_class(unreal.MovePoint,unreal.Vector(0,700,0)),'shooter':sub.spawn_actor_from_class(unreal.PlayerCharacter,unreal.Vector(-700,-400,90)),'target':sub.spawn_actor_from_class(unreal.PlayerCharacter,unreal.Vector(700,600,90)),'camera':sub.spawn_actor_from_class(unreal.CameraActor,unreal.Vector(700,-600,90),unreal.Rotator(pitch=0,yaw=90,roll=0))}
     state['names']={k:v.get_name() for k,v in a.items()};unreal.SystemLibrary.execute_console_command(world,'RebuildNavigation')
     handle=unreal.register_slate_post_tick_callback(tick);state['started']=time.monotonic()
 except Exception:
