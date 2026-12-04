@@ -72,10 +72,10 @@ bool ASpawnManager::SpawnAtPoint(AMovePoint* Point)
     bool bFoundSlot = false;
     for (int32 Attempt = 0; Attempt < 160; ++Attempt)
     {
-        // Uniform horizontal disk plus bounded height variation; never relocate to the goal height.
+        // Scale a uniform disk independently on X/Y. Y retains its saved radius and distribution.
         const float Angle = FMath::FRandRange(0.f, 2.f*PI);
-        const float Radius = FMath::Sqrt(FMath::FRand()) * FMath::Max(0.f, SpawnRadius);
-        const FVector Candidate = SpawnCenter + FVector(FMath::Cos(Angle)*Radius, FMath::Sin(Angle)*Radius,
+        const float DiskRadius = FMath::Sqrt(FMath::FRand());
+        const FVector Candidate = SpawnCenter + FVector(FMath::Cos(Angle)*DiskRadius*FMath::Max(0.f,SpawnXRadius), FMath::Sin(Angle)*DiskRadius*FMath::Max(0.f,SpawnRadius),
             FMath::FRandRange(-FMath::Max(0.f,SpawnHeightRange), FMath::Max(0.f,SpawnHeightRange)));
         bool bTooClose = false;
         for (AActor* Existing : ExistingDrones)
@@ -132,7 +132,7 @@ bool ASpawnManager::SpawnAtPoint(AMovePoint* Point)
 
 void ASpawnManager::SpawnNextInitial()
 {
-    if (!bInitialSpawning) return;
+    if (!bInitialSpawning || bEndingPlay || IsActorBeingDestroyed()) return;
     AMovePoint* Point = ReserveRandomPoint();
     if (!Point)
     {
@@ -140,16 +140,20 @@ void ASpawnManager::SpawnNextInitial()
         return;
     }
     ++SpawnAttempts;
-    if (SpawnAtPoint(Point)) ++TotalSpawned;
+    const bool bSpawned = SpawnAtPoint(Point);
+    if (bSpawned) { ++InitialSpawned; ++TotalSpawned; }
     else ++FailedSpawns;
     if (!bInitialSpawning) return;
-    if (!DroneClass || SpawnAttempts >= InitialPointCount || !HasFreePoint())
+    // Space/spacing failures don't consume the initial population quota.
+    // A missing class is a configuration error, not a temporary lack of space.
+    if (!DroneClass || InitialSpawned >= InitialPointCount || !HasFreePoint())
     {
         bInitialSpawning = false;
         return;
     }
-    GetWorldTimerManager().SetTimer(SpawnTimer, this, &ASpawnManager::SpawnNextInitial,
-        FMath::Max(0.01f, SpawnInterval), false);
+    const float Delay = bSpawned ? SpawnInterval : SpawnRetryDelay;
+    GetWorldTimerManager().SetTimer(SpawnTimer,this,&ASpawnManager::SpawnNextInitial,
+        FMath::Max(0.01f,Delay),false);
 }
 
 int32 ASpawnManager::GetActiveDroneCount() const
@@ -165,6 +169,8 @@ void ASpawnManager::EndPlay(const EEndPlayReason::Type EndPlayReason)
     bEndingPlay = true;
     bInitialSpawning = false;
     GetWorldTimerManager().ClearTimer(SpawnTimer);
+    GetWorldTimerManager().ClearTimer(ReplacementRetryTimer);
+    PendingReplacements = 0;
     for (const auto& WeakDrone : SpawnedDrones)
         if (AEnemyDrone* Drone = WeakDrone.Get())
             Drone->OnDefeated.RemoveDynamic(this, &ASpawnManager::HandleDroneDefeated);
@@ -182,13 +188,29 @@ void ASpawnManager::HandleDroneDefeated(AEnemyDrone* Drone)
         return Tracked.Get() == Drone;
     });
     if (Removed == 0) return;
-    Drone->OnDefeated.RemoveDynamic(this, &ASpawnManager::HandleDroneDefeated);
+    Drone->OnDefeated.RemoveDynamic(this,&ASpawnManager::HandleDroneDefeated);
     if (!bReplenishOnDeath) return;
+    ++PendingReplacements;
+    TrySpawnPendingReplacement();
+}
+
+void ASpawnManager::TrySpawnPendingReplacement()
+{
+    if (bEndingPlay || IsActorBeingDestroyed()) return;
+    GetWorldTimerManager().ClearTimer(ReplacementRetryTimer);
+    if (!bReplenishOnDeath) { PendingReplacements=0; return; }
+    int32 ValidPoints = 0;
+    for (const auto& WeakPoint : MovePoints)
+        if (const AMovePoint* Point=WeakPoint.Get(); IsValid(Point) && !Point->IsActorBeingDestroyed()) ++ValidPoints;
+    // If points were removed, discard debt that no longer has a destination.
+    PendingReplacements=FMath::Min(PendingReplacements,FMath::Max(0,ValidPoints-GetActiveDroneCount()));
+    if (PendingReplacements <= 0) return;
     AMovePoint* Point = ReserveRandomPoint();
-    if (!Point) return;
+    if (!Point) { ScheduleReplacementRetry(); return; }
     ++ReplacementAttempts;
     if (SpawnAtPoint(Point))
     {
+        --PendingReplacements;
         ++ReplacementSpawned;
         ++TotalSpawned;
     }
@@ -196,5 +218,15 @@ void ASpawnManager::HandleDroneDefeated(AEnemyDrone* Drone)
     {
         ++FailedReplacements;
         ++FailedSpawns;
+        // SpawnAtPoint returns the reservation; keep the missing drone queued.
+        if (!DroneClass) --PendingReplacements;
     }
+    ScheduleReplacementRetry();
+}
+
+void ASpawnManager::ScheduleReplacementRetry()
+{
+    if (!bEndingPlay && !IsActorBeingDestroyed() && bReplenishOnDeath && DroneClass && PendingReplacements>0)
+        GetWorldTimerManager().SetTimer(ReplacementRetryTimer,this,&ASpawnManager::TrySpawnPendingReplacement,
+            FMath::Max(0.01f,SpawnRetryDelay),false);
 }

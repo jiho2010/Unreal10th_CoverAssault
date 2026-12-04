@@ -5,7 +5,7 @@
 class AMovePoint;
 class UHealthComponent;
 class UWidgetComponent;
-class AEnemyBullet;
+class AEnemyMissile;
 class APlayerCharacter;
 class UDroneFlightComponent;
 
@@ -28,10 +28,9 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Drone|Health") TObjectPtr<UHealthComponent> HealthComponent;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Drone|Health") TObjectPtr<UWidgetComponent> HealthBarWidget;
     UFUNCTION(BlueprintPure) bool IsDead() const { return bIsDead; }
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack", meta=(ClampMin="0.01")) float AttackInterval = 3.0f;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack", meta=(ClampMin="0.01")) float BurstShotInterval = 0.2f;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack") TSubclassOf<AEnemyBullet> BulletClass;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack", meta=(ClampMin="1")) int32 ShotsPerBurst = 3;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack", meta=(ClampMin="0.01")) float AttackInterval = 5.0f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack") TSubclassOf<AEnemyMissile> MissileClass;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Attack", meta=(ClampMin="0.01")) float AimTurnSpeed = 2.5f;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Drone|Attack") FName MuzzleSocketName = TEXT("Muzzle");
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Drone|Health") FLinearColor HealthBarColor = FLinearColor::Red;
     UFUNCTION(BlueprintPure) bool CanAttack() const { return bCanAttack; }
@@ -54,13 +53,13 @@ private:
     UPROPERTY(Transient, VisibleInstanceOnly, Category="Drone|Movement") EDroneMovementState MovementState = EDroneMovementState::Idle;
     FTimerHandle MoveDelayTimer;
     UPROPERTY(Transient) TWeakObjectPtr<APlayerCharacter> AttackTarget;
-    FTimerHandle AttackTimer, BurstTimer;
+    FTimerHandle AttackTimer;
     bool bCanAttack = false;
-    int32 ShotsFired = 0, BurstShotsRemaining = 0;
+    int32 ShotsFired = 0;
     void BeginAttacking();
-    void StartBurst();
-    void FireBurstShot();
-    void FaceAttackTarget();
+    void FireMissile();
+    void FaceAttackTarget(float DeltaSeconds);
+    void FaceHealthBarToCamera();
     UPROPERTY(Transient, VisibleInstanceOnly, Category="Drone|Health") bool bIsDead = false;
     UFUNCTION() void UpdateHealthBar(float Current, float Maximum);
     UFUNCTION() void HandleHealthDepleted();

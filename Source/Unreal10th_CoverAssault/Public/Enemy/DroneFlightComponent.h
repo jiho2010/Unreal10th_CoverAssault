@@ -15,9 +15,9 @@ class UNREAL10TH_COVERASSAULT_API UDroneFlightComponent : public UActorComponent
 public:
     UDroneFlightComponent();
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="100")) float FlightHeight = 240.f;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float MaxSpeed = 600.f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float MaxSpeed = 800.f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float MaxVerticalSpeed = 120.f;
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float MaxDescentSpeed = 300.f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float MaxDescentSpeed = 500.f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float Acceleration = 600.f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="1")) float Deceleration = 450.f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Flight", meta=(ClampMin="0")) float HoverAmplitude = 6.f;

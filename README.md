@@ -36,7 +36,7 @@ Scripts는 개발/검사용이며 배포 게임의 실행 의존성이 아니다
 | 드론 공격 | BP_EnemyDrone → Class Defaults | AttackInterval, BurstShotInterval, ShotsPerBurst, BulletClass, MuzzleSocketName |
 | 드론 외형·애니메이션 | BP_EnemyDrone → Mesh | Skeletal Mesh, Materials, Anim Class, 상대 위치/크기 |
 | 적 탄환 | CoverAssault/Blueprints/BP_EnemyBullet | Damage, ProjectileMovement의 InitialSpeed/MaxSpeed, Cylinder/Cone의 외형 |
-| 스폰 범위·간격·종류 | Lv_MainMap → 아웃라이너에서 SpawnManager 선택 | SpawnRadius, SpawnHeightRange, MinSpawnDistance, SpawnInterval, DroneClass |
+| 스폰 범위·간격·종류 | Lv_MainMap → 아웃라이너에서 SpawnManager 선택 | Spawn X Radius, Spawn Y Radius(기존 SpawnRadius), SpawnHeightRange, MinSpawnDistance, SpawnInterval, DroneClass |
 | 전투 지점·벽 | Lv_MainMap → MovePoint/Wall 액터 선택 | 위치, 회전, 크기와 충돌 컴포넌트 |
 | 현재 맵의 엄폐물 | Lv_MainMap → Cover 액터의 컴포넌트/Details | CoverMesh/BaseMesh, InteractionArea, CoverAnchor, HealthComponent, RespawnDelay, HealthBarColor |
 | 플레이어 이동·점프·카메라·체력 | CoverAssault/Blueprints/BP_CAPlayer | CharacterMovement, CameraBoom/FollowCamera, HealthComponent, 카메라 설정, DeathResultDelay |

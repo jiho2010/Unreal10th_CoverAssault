@@ -3,9 +3,10 @@
 #include "Gameplay/HealthComponent.h"
 #include "UI/HealthBarWidget.h"
 #include "Components/WidgetComponent.h"
-#include "Enemy/EnemyBullet.h"
+#include "Enemy/EnemyMissile.h"
 #include "Character/PlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "AIController.h"
@@ -22,7 +23,7 @@ AEnemyDrone::AEnemyDrone()
 {
     PrimaryActorTick.bCanEverTick = true;
     FlightComponent = CreateDefaultSubobject<UDroneFlightComponent>(TEXT("FlightComponent"));
-    BulletClass = AEnemyBullet::StaticClass();
+    MissileClass = AEnemyMissile::StaticClass();
     HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
     HealthComponent->MaximumHealth = 100.0f;
     HealthBarWidget = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidget"));
@@ -65,10 +66,13 @@ void AEnemyDrone::BeginPlay()
     FlightComponent->OnFlightCompleted.AddUObject(this, &AEnemyDrone::FinishMovement);
     HealthComponent->OnHealthChanged.AddDynamic(this, &AEnemyDrone::UpdateHealthBar);
     HealthComponent->OnHealthDepleted.AddDynamic(this, &AEnemyDrone::HandleHealthDepleted);
+    // Keep the widget orientation independent of movement/aim rotation.
+    HealthBarWidget->SetUsingAbsoluteRotation(true);
     HealthBarWidget->InitWidget();
     if (UHealthBarWidget* Widget = Cast<UHealthBarWidget>(HealthBarWidget->GetUserWidgetObject()))
         Widget->SetFillColor(HealthBarColor);
     UpdateHealthBar(HealthComponent->GetCurrentHealth(), HealthComponent->MaximumHealth);
+    FaceHealthBarToCamera();
     if (MovePoint.IsValid()) ScheduleMovement();
 }
 
@@ -158,14 +162,27 @@ void AEnemyDrone::EndPlay(const EEndPlayReason::Type EndPlayReason)
 void AEnemyDrone::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if (IsArrived()) FaceAttackTarget();
+    if (IsArrived()) FaceAttackTarget(DeltaSeconds);
+    FaceHealthBarToCamera();
 }
 
-void AEnemyDrone::FaceAttackTarget()
+void AEnemyDrone::FaceHealthBarToCamera()
+{
+    if (!HealthBarWidget || HealthBarWidget->GetWidgetSpace() != EWidgetSpace::World) return;
+    const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this,0);
+    if (!Camera) return;
+    const FVector ToCamera = Camera->GetCameraLocation()-HealthBarWidget->GetComponentLocation();
+    if (!ToCamera.IsNearlyZero())
+        HealthBarWidget->SetWorldRotation(ToCamera.Rotation());
+}
+
+void AEnemyDrone::FaceAttackTarget(float DeltaSeconds)
 {
     APlayerCharacter* Target = AttackTarget.Get();
-    if (IsValid(Target) && !Target->IsActorBeingDestroyed())
-        SetActorRotation((Target->GetActorLocation() - GetActorLocation()).Rotation());
+    if (!IsValid(Target) || Target->IsActorBeingDestroyed() || DeltaSeconds <= 0.f) return;
+    const FVector Direction = Target->GetActorLocation()-GetActorLocation();
+    if (Direction.IsNearlyZero()) return;
+    SetActorRotation(FMath::RInterpTo(GetActorRotation(),Direction.Rotation(),DeltaSeconds,FMath::Max(0.01f,AimTurnSpeed)));
 }
 
 void AEnemyDrone::BeginAttacking()
@@ -173,46 +190,45 @@ void AEnemyDrone::BeginAttacking()
     if (bIsDead || IsActorBeingDestroyed()) return;
     StopAttacking();
     bCanAttack = true;
-    const float Interval = FMath::Max(0.01f, AttackInterval);
-    // K2_SetTimerDelegate uses Time + InitialStartDelay: the original first burst waits 3 seconds.
-    GetWorldTimerManager().SetTimer(AttackTimer, this, &AEnemyDrone::StartBurst, Interval, true, Interval);
+    const float Interval = FMath::Max(0.01f,AttackInterval);
+    GetWorldTimerManager().SetTimer(AttackTimer,this,&AEnemyDrone::FireMissile,Interval,true,Interval);
 }
 
 void AEnemyDrone::StopAttacking()
 {
     bCanAttack = false;
-    BurstShotsRemaining = 0;
     GetWorldTimerManager().ClearTimer(AttackTimer);
-    GetWorldTimerManager().ClearTimer(BurstTimer);
 }
 
-void AEnemyDrone::StartBurst()
+void AEnemyDrone::FireMissile()
 {
-    if (!bCanAttack || !IsArrived() || BurstShotsRemaining > 0) return;
-    BurstShotsRemaining = FMath::Max(1,ShotsPerBurst);
-    FireBurstShot();
-}
-
-void AEnemyDrone::FireBurstShot()
-{
-    if (!bCanAttack || !IsArrived() || IsActorBeingDestroyed()) return;
+    if (!bCanAttack || bIsDead || !IsArrived() || IsActorBeingDestroyed() || !MissileClass) return;
     APlayerCharacter* Target = AttackTarget.Get();
-    if (!IsValid(Target) || Target->IsActorBeingDestroyed())
+    if (!IsValid(Target) || Target->IsActorBeingDestroyed() || !Target->IsAlive())
     {
         StopAttacking();
         return;
     }
-    FaceAttackTarget();
-    if (BulletClass)
-    {
-        const FTransform Muzzle = GetMesh()->GetSocketTransform(MuzzleSocketName, RTS_World);
-        FActorSpawnParameters Params;
-        // Owner/Instigator remain null, as on the original Fire graph.
-        if (GetWorld()->SpawnActor<AEnemyBullet>(BulletClass, Muzzle, Params)) { ++ShotsFired; OnProjectileFired(); }
-    }
-    if (--BurstShotsRemaining > 0)
-        GetWorldTimerManager().SetTimer(BurstTimer, this, &AEnemyDrone::FireBurstShot,
-            FMath::Max(0.01f, BurstShotInterval), false);
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(DroneMissileGround),false,this);
+    Query.AddIgnoredActor(Target);
+    for (TActorIterator<AEnemyDrone> It(GetWorld());It;++It) Query.AddIgnoredActor(*It);
+    FCollisionObjectQueryParams Objects;
+    Objects.AddObjectTypesToQuery(ECC_WorldStatic);
+    Objects.AddObjectTypesToQuery(ECC_WorldDynamic);
+    FHitResult Ground;
+    const FVector Start = Target->GetActorLocation();
+    // Lock the floor below the player once per attack, including while jumping.
+    if (!GetWorld()->LineTraceSingleByObjectType(Ground,Start,Start-FVector(0,0,10000.f),Objects,Query)
+        || Ground.ImpactNormal.Z < 0.4f) return;
+    const FVector Muzzle = GetMesh()->GetSocketLocation(MuzzleSocketName);
+    const FVector Aim = Ground.ImpactPoint-Muzzle;
+    const FTransform SpawnTransform(Aim.Rotation(),Muzzle);
+    AEnemyMissile* Missile = GetWorld()->SpawnActorDeferred<AEnemyMissile>(MissileClass,SpawnTransform,
+        this,this,ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+    if (!Missile) return;
+    Missile->InitializeAttack(Ground.ImpactPoint,Ground.ImpactNormal);
+    Missile->FinishSpawning(SpawnTransform);
+    if (IsValid(Missile) && !Missile->IsActorBeingDestroyed()) { ++ShotsFired; OnProjectileFired(); }
 }
 
 void AEnemyDrone::UpdateHealthBar(float Current, float Maximum)
