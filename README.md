@@ -39,18 +39,18 @@ Scripts는 개발/검사용이며 배포 게임의 실행 의존성이 아니다
 | 스폰 범위·간격·종류 | Lv_MainMap → 아웃라이너에서 SpawnManager 선택 | Spawn X Radius, Spawn Y Radius(기존 SpawnRadius), SpawnHeightRange, MinSpawnDistance, SpawnInterval, DroneClass |
 | 전투 지점·벽 | Lv_MainMap → MovePoint/Wall 액터 선택 | 위치, 회전, 크기와 충돌 컴포넌트 |
 | 현재 맵의 엄폐물 | Lv_MainMap → Cover 액터의 컴포넌트/Details | CoverMesh/BaseMesh, InteractionArea, CoverAnchor, HealthComponent, RespawnDelay, HealthBarColor |
-| 플레이어 이동·점프·카메라·체력 | CoverAssault/Blueprints/BP_CAPlayer | CharacterMovement, CameraBoom/FollowCamera, HealthComponent, 카메라 설정, DeathResultDelay |
-| 무기·장전·데미지 | CoverAssault/Blueprints/BP_CARifle | WeaponMesh/Muzzle, MagazineCapacity, FireInterval, Damage, ReloadMontage, ReloadPlayRate |
+| 플레이어 이동·점프·카메라·체력 | CoverAssault/Blueprints/BP_Player | CharacterMovement, CameraBoom/FollowCamera, HealthComponent, 카메라 설정, DeathResultDelay |
+| 무기·장전·데미지 | CoverAssault/Blueprints/BP_Rifle | WeaponMesh/Muzzle, MagazineCapacity, FireInterval, Damage, ReloadMontage, ReloadPlayRate |
 | 시작·조작법·전투·결과 화면 | CoverAssault/UI/WBP_Start, WBP_Manual, WBP_Gameplay, WBP_Result | Designer에서 위치·크기·색·폰트·이미지·문구 |
 | 월드 체력바 모양 | CoverAssault/UI/WBP_HealthBar | Designer의 ProgressBar. 드론/엄폐물 색은 해당 액터의 HealthBarColor |
-| UI 종류·입력·화면 이동 | CoverAssault/Blueprints/BP_CAPlayerController | UI의 네 WidgetClass, Input의 MappingContext, Flow의 MenuLevelName/GameplayLevelName |
-| 플레이어·컨트롤러·게임모드 연결 | CoverAssault/Blueprints/BP_CAGameMode, BP_MenuGameMode | Class Defaults의 클래스 선택. 메뉴 맵과 전투 맵은 각각 해당 BP를 사용 |
+| UI 종류·입력·화면 이동 | CoverAssault/Blueprints/BP_MainPlayerController | UI의 네 WidgetClass, Input의 MappingContext, Flow의 MenuLevelName/GameplayLevelName |
+| 플레이어·컨트롤러·게임모드 연결 | CoverAssault/Blueprints/BP_MainGameMode, BP_MenuGameMode | Class Defaults의 클래스 선택. 메뉴 맵과 전투 맵은 각각 해당 BP를 사용 |
 
 블루프린트가 간단한 데이터 화면으로 열리면 **전체 블루프린트 에디터 열기(Open Full Blueprint Editor)**를 선택한다. 왼쪽 Components에서 FlightComponent나 HealthComponent를 선택한 뒤 오른쪽 Details를 수정한다. 실행 중 생성된 드론의 Details를 수정하는 대신 BP_EnemyDrone의 기본값을 수정해야 계속 저장된다.
 
 CF_DroneHeight는 실제 BP_EnemyDrone의 HeightCurve.ExternalCurve에 연결돼 있다. 커브 모양은 이 에셋에서 수정한다. 높이 상승량의 상한은 InitialRiseHeight, 높이 미리보기 거리는 HeightLookAheadDistance다. 시작과 끝의 커브 값은 내부에서 정규화하며 목표 높이는 MovePoint.Z+FlightHeight다.
 
-현재 맵의 Cover·Wall·MovePoint·SpawnManager는 배치된 액터에서 직접 수정한다. BP_CACover는 기존 기본형이며 현재 메인 맵 엄폐물 전체의 공통 원본은 아니다. 배치된 액터의 개별 설정은 맵 저장으로 보관된다.
+현재 맵의 Cover·Wall·MovePoint·SpawnManager는 배치된 액터에서 직접 수정한다. BP_Cover는 기존 기본형이며 현재 메인 맵 엄폐물 전체의 공통 원본은 아니다. 배치된 액터의 개별 설정은 맵 저장으로 보관된다.
 
 ### UI 자동 갱신에 사용하는 이름
 
@@ -62,7 +62,7 @@ CF_DroneHeight는 실제 BP_EnemyDrone의 HeightCurve.ExternalCurve에 연결돼
 
 새 UI는 기존 WBP를 복제해 편집하면 C++ 부모와 갱신 기능을 유지할 수 있다. 새 버튼을 추가할 때는 Owning Player를 MainPlayerController로 변환한 뒤 StartGame/ShowManual/ShowStart/Restart/Quit 호출을 연결할 수 있다. 기존 버튼은 C++에서 자동 연결하므로 중복 바인딩하지 않는다.
 
-BP_CARifle의 OnWeaponFired/OnReloadStarted, BP_EnemyDrone의 OnProjectileFired 이벤트로 소리·이펙트 연출을 덧붙일 수 있다. 사격 판정·탄약·장전·체력·스폰·이동 규칙은 계속 C++가 담당한다. 새로운 규칙·상태나 계산 방식을 추가할 때는 C++를 수정한다.
+BP_Rifle의 OnWeaponFired/OnReloadStarted, BP_EnemyDrone의 OnProjectileFired 이벤트로 소리·이펙트 연출을 덧붙일 수 있다. 사격 판정·탄약·장전·체력·스폰·이동 규칙은 계속 C++가 담당한다. 새로운 규칙·상태나 계산 방식을 추가할 때는 C++를 수정한다.
 
 현재 설정용 BP와 위젯에는 게임 규칙을 중복 구현하지 않았다. 편집용 UI 에셋은 기존 C++ 위젯 배치를 복사한 것이고, C++는 값 갱신과 버튼 동작을 계속 처리한다.
 

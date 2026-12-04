@@ -7,6 +7,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Components/WidgetComponent.h"
+#include "Materials/MaterialInterface.h"
 #include "Engine/World.h"
 #include "Engine/Engine.h"
 #include "GameFramework/WorldSettings.h"
@@ -62,8 +63,14 @@ bool FMainMapCoverPreset::RunTest(const FString&)
     TestTrue(TEXT("Original anchor yaw"), Cover->GetCoverTransform().Rotator().Equals(FRotator(0, 90, 0), 0.001));
     TestEqual(TEXT("Original box extent"), Cover->InteractionArea->GetUnscaledBoxExtent(), FVector(50));
     TestEqual(TEXT("Original trigger object channel"), Cover->InteractionArea->GetCollisionObjectType(), ECC_WorldStatic);
-    TestNotNull(TEXT("Concrete material loaded"), Cover->BaseMesh->GetMaterial(0));
-    TestEqual(TEXT("Two matching concrete materials"), Cover->CoverMesh->GetMaterial(0), Cover->BaseMesh->GetMaterial(0));
+    // The material is placed-actor data now, not a C++ constructor asset.
+    UMaterialInterface* Concrete = LoadObject<UMaterialInterface>(nullptr,
+        TEXT("/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"));
+    TestNotNull(TEXT("Concrete material asset exists"), Concrete);
+    Cover->CoverMaterial = Concrete;
+    Cover->OnConstruction(Cover->GetActorTransform());
+    TestEqual(TEXT("CoverMaterial applies to the main mesh"), Cover->CoverMesh->GetMaterial(0), Concrete);
+    TestEqual(TEXT("CoverMaterial applies to the base mesh"), Cover->BaseMesh->GetMaterial(0), Concrete);
     TestEqual(TEXT("Original health"), Cover->HealthComponent->GetCurrentHealth(), 500.0f);
     TestEqual(TEXT("Original delay"), Cover->RespawnDelay, 5.0f);
     return true;
@@ -88,7 +95,7 @@ bool FMainMapCoverEntry::RunTest(const FString&)
     TestTrue(TEXT("Break hides all geometry at actor level"), Cover->IsHidden());
     TestEqual(TEXT("Main collision disabled"), Cover->CoverMesh->GetCollisionEnabled(), ECollisionEnabled::NoCollision);
     TestEqual(TEXT("Original secondary cube collision remains"), Cover->BaseMesh->GetCollisionEnabled(), ECollisionEnabled::QueryAndPhysics);
-    TestEqual(TEXT("Exit forces X to zero"), Player->GetActorLocation().X, 0.0);
+    TestEqual(TEXT("Exit returns to the lane X recorded on entry"), Player->GetActorLocation().X, Start.GetLocation().X);
     return true;
 }
 #endif

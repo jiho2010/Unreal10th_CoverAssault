@@ -11,7 +11,7 @@ level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 
 def check(ok, name):
     report['checks'].append(dict(name=name, passed=bool(ok)))
-    unreal.log('CA_MAIN_SPAWN_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
+    unreal.log('COVERASSAULT_MAIN_SPAWN_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
     if not ok:
         raise AssertionError(name)
 
@@ -27,7 +27,7 @@ def finish():
         handle = None
     if level.is_in_play_in_editor():
         level.editor_request_end_play()
-    unreal.log('CA_MAIN_SPAWN_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
+    unreal.log('COVERASSAULT_MAIN_SPAWN_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
     unreal.EditorPythonScripting.set_keep_python_script_alive(False)
     unreal.SystemLibrary.quit_editor()
 
@@ -53,7 +53,7 @@ def vec(v):return [v.x,v.y,v.z]
 def path_survey(world,points):
     rows=[];origin=f['manager']['location']
     for point in points:
-        path=unreal.NavigationSystemV1.find_path_to_location_synchronously(world,unreal.Vector(origin[0],origin[1],80),point.get_target_location())
+        path=unreal.NavigationSystemV1.find_path_to_location_synchronously(world,unreal.Vector(origin[0],origin[1],80),point.get_move_location())
         rows.append(dict(point=point.get_name(),valid=bool(path and path.is_valid()),partial=bool(path and path.is_partial())))
     return rows
 def tick(delta):
@@ -91,7 +91,7 @@ def tick(delta):
             report['spawn_times']=times;report['path_survey']=path_survey(world,points)
             next_phase('movement',t)
         elif phase=='movement':
-            report['drone_states']=[dict(name=d.get_name(),state=str(d.get_movement_state()),location=vec(d.get_actor_location()),target=vec(d.get_move_point().get_target_location()) if d.get_move_point() else None,velocity=vec(d.get_velocity())) for d in live]
+            report['drone_states']=[dict(name=d.get_name(),state=str(d.get_movement_state()),location=vec(d.get_actor_location()),target=vec(d.get_move_point().get_move_location()) if d.get_move_point() else None,velocity=vec(d.get_velocity())) for d in live]
             failed=[d for d in live if d.get_movement_state()==unreal.DroneMovementState.FAILED]
             if failed:check(False,'Actual map navigation must not fail for assigned targets')
             if len(state.get('arrived',set()))<11:
@@ -99,7 +99,7 @@ def tick(delta):
                 return
             check(len(state.get('moving',set()))==11,'All eleven drones observed actually navigating')
             check(all(d.is_arrived() for d in live),'All eleven drones reach assigned navigation goals')
-            report['raw_target_xy_distances']={d.get_name():xy(d.get_actor_location(),d.get_move_point().get_target_location()) for d in live}
+            report['raw_target_xy_distances']={d.get_name():xy(d.get_actor_location(),d.get_move_point().get_move_location()) for d in live}
             next_phase('hold',t)
         elif phase=='hold':
             if age<.7:return

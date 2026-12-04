@@ -55,6 +55,7 @@ bool AWeapon::TryFire()
 #endif
     if (FireMontage) Character->PlayAnimMontage(FireMontage, 1.0f);
     OnWeaponFired();
+    if (bHit) OnShotHit(Hit);
     return true;
 }
 bool AWeapon::TryReload()
@@ -91,6 +92,7 @@ void AWeapon::CancelReload()
         Animation->Montage_SetEndDelegate(Empty, ReloadMontage);
         Animation->Montage_Stop(0.1f, ReloadMontage);
     }
+    if (bWasReloading) OnReloadFinished(false);
 }
 void AWeapon::CompleteReload()
 {
@@ -98,12 +100,15 @@ void AWeapon::CompleteReload()
     const bool bCanFinish = bReloading && Character && Character->IsAlive()
         && ReloadCover.IsValid() && ReloadCover->IsAvailable()
         && Character->CoverComponent->GetCurrentCover() == ReloadCover.Get();
-    CancelReload();
+    // The montage has already ended here, so only the reload state needs clearing.
+    bReloading = false;
+    ReloadCover.Reset();
     if (bCanFinish)
     {
         Ammo = FMath::Max(1, MagazineCapacity);
         OnAmmoChanged.Broadcast(Ammo, MagazineCapacity);
     }
+    OnReloadFinished(bCanFinish);
 }
 void AWeapon::HandleReloadMontageEnded(UAnimMontage* Montage, bool bInterrupted)
 {

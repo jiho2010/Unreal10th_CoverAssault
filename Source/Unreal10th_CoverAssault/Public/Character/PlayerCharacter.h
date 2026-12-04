@@ -31,10 +31,20 @@ public:
     UFUNCTION(BlueprintPure, Category="Player") AWeapon* GetWeapon() const { return Weapon; }
     UFUNCTION(BlueprintCallable, Category="Player") void SetAiming(bool bNewAiming);
 
+    // Presentation hooks: Blueprint adds sound/VFX/camera shake; gameplay rules stay in C++.
+    // On a lethal hit OnDied fires first (from the health component), then OnDamaged.
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Presentation") void OnDamaged(float DamageAmount, float CurrentHealth);
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Presentation") void OnDied();
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Presentation") void OnCoverStateChanged(bool bInCover);
+#if WITH_EDITOR
+    virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
+#endif
+
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<UHealthComponent> HealthComponent;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<UCoverComponent> CoverComponent;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<USpringArmComponent> CameraBoom;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components") TObjectPtr<UCameraComponent> FollowCamera;
+    // Assigned in the Blueprint (BP_Player), not hard-coded in C++.
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Player|Death") TObjectPtr<UAnimMontage> DeathMontage;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Player|Death", meta=(ClampMin="0.01", Units="s")) float DeathResultDelay = 2.f;
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="State") bool IsDeath = false;

@@ -6,8 +6,8 @@ def placement(a):
     p=a.get_actor_location();q=a.get_actor_rotation();v=a.get_actor_scale3d()
     return dict(name=a.get_name(),cls=a.get_class().get_path_name(),location=[p.x,p.y,p.z],rotation=[q.pitch,q.yaw,q.roll],scale=[v.x,v.y,v.z])
 try:
-    cover=unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CACover');r['bp_maximum_health']=health(unreal.get_default_object(cover.generated_class()))
-    rifle=unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CARifle');weapon=unreal.get_default_object(rifle.generated_class());montage=weapon.get_editor_property('fire_montage')
+    cover=unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Cover');r['bp_maximum_health']=health(unreal.get_default_object(cover.generated_class()))
+    rifle=unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Rifle');weapon=unreal.get_default_object(rifle.generated_class());montage=weapon.get_editor_property('fire_montage')
     r['weapon']={'fire_interval':weapon.get_editor_property('fire_interval'),'fire_montage':montage.get_path_name() if montage else None}
     if montage:
         for field in ['blend_in','blend_out','rate_scale']:

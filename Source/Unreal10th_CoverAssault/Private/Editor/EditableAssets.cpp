@@ -82,8 +82,8 @@ public:
             BP->WidgetTree->RootWidget=Bar;
             Save(BP);
         }
-        UE_LOG(LogTemp,Display,TEXT("CA_EDITABLE_UI_ASSETS_READY"));
+        UE_LOG(LogTemp,Display,TEXT("COVERASSAULT_EDITABLE_UI_ASSETS_READY"));
     }
 };
-static FAutoConsoleCommand CreateEditableUI(TEXT("CA.Editor.CreateEditableUI"),TEXT("Create missing editable UI assets; preserve existing designer changes."),FConsoleCommandDelegate::CreateStatic(&FCoverAssaultEditorAssets::CreateMissingUI));
+static FAutoConsoleCommand CreateEditableUI(TEXT("CoverAssault.Editor.CreateEditableUI"),TEXT("Create missing editable UI assets; preserve existing designer changes."),FConsoleCommandDelegate::CreateStatic(&FCoverAssaultEditorAssets::CreateMissingUI));
 #endif

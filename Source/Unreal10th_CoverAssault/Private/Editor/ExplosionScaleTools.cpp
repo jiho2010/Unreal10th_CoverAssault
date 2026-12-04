@@ -7,7 +7,7 @@
 static void ConfigureExplosionScale(const TArray<FString>& Args)
 {
     UNiagaraSystem* System = LoadObject<UNiagaraSystem>(nullptr,TEXT("/Game/As/TheLastMessage/Main/VFX/Boss/NS_BossCircularMissileBurst.NS_BossCircularMissileBurst"));
-    if (!System) { UE_LOG(LogTemp,Error,TEXT("CA.FXScale Missing explosion system")); return; }
+    if (!System) { UE_LOG(LogTemp,Error,TEXT("CoverAssault.FXScale Missing explosion system")); return; }
     const bool bApply = Args.Num()>0 && Args[0]==TEXT("apply");
     int32 Count=0;
     if (bApply) System->Modify();
@@ -23,7 +23,7 @@ static void ConfigureExplosionScale(const TArray<FString>& Args)
             Data->bLocalSpace=true;
             Versioned.Emitter->PostEditChange();
         }
-        UE_LOG(LogTemp,Display,TEXT("CA.FXScale Emitter=%s Enabled=%d Before=%d LocalSpace=%d"),
+        UE_LOG(LogTemp,Display,TEXT("CoverAssault.FXScale Emitter=%s Enabled=%d Before=%d LocalSpace=%d"),
             *Handle.GetName().ToString(),Handle.GetIsEnabled(),bBefore,Data->bLocalSpace);
         ++Count;
     }
@@ -33,9 +33,9 @@ static void ConfigureExplosionScale(const TArray<FString>& Args)
         System->RequestCompile(true);
         System->WaitForCompilationComplete(true,false);
     }
-    UE_LOG(LogTemp,Display,TEXT("CA.FXScale Checked=%d Applied=%d"),Count,bApply);
+    UE_LOG(LogTemp,Display,TEXT("CoverAssault.FXScale Checked=%d Applied=%d"),Count,bApply);
 }
-static FAutoConsoleCommand ExplosionScaleCommand(TEXT("CA.Editor.SetExplosionLocalSpace"),
+static FAutoConsoleCommand ExplosionScaleCommand(TEXT("CoverAssault.Editor.SetExplosionLocalSpace"),
     TEXT("Inspect copied explosion emitter spaces; 'apply' makes the copied explosion follow component scale."),
     FConsoleCommandWithArgsDelegate::CreateStatic(&ConfigureExplosionScale));
 #endif

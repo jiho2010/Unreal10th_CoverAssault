@@ -75,6 +75,7 @@ void ACoverActor::UpdateHealthBar(float Current, float Maximum)
 {
     if (UHealthBarWidget* Widget = Cast<UHealthBarWidget>(HealthBarWidget->GetUserWidgetObject()))
         Widget->SetHealth(Current, Maximum);
+    OnCoverHealthChanged(Current, Maximum);
 }
 void ACoverActor::BreakCover()
 {
@@ -86,6 +87,7 @@ void ACoverActor::BreakCover()
     CoverMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     InteractionArea->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     GetWorldTimerManager().SetTimer(RespawnTimer, this, &ACoverActor::RestoreCover, FMath::Max(0.01f, RespawnDelay));
+    OnCoverBroken();
 }
 void ACoverActor::RestoreCover()
 {
@@ -100,6 +102,7 @@ void ACoverActor::RestoreCover()
     InteractionArea->GetOverlappingActors(Overlapping);
     for (AActor* Actor : Overlapping)
         if (UCoverComponent* User = Actor->FindComponentByClass<UCoverComponent>()) User->RegisterCandidate(this);
+    OnCoverRestored();
 }
 void ACoverActor::HandleBeginOverlap(UPrimitiveComponent*, AActor* Other, UPrimitiveComponent*, int32, bool, const FHitResult&)
 {

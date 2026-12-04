@@ -7,7 +7,7 @@ r=dict(checks=[],errors=[],trace=[],scene_saved=False,controls=['Destroy runtime
 s=dict(phase='boot',started=time.monotonic());handle=None
 level=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 def check(ok,name):
-    r['checks'].append(dict(passed=bool(ok),name=name));unreal.log('CA_DEATH '+('PASS ' if ok else 'FAIL ')+name)
+    r['checks'].append(dict(passed=bool(ok),name=name));unreal.log('COVERASSAULT_DEATH '+('PASS ' if ok else 'FAIL ')+name)
     if not ok:raise AssertionError(name)
 def phase(name,t):s.update(phase=name,at=t);r['trace'].append(dict(phase=name,time=t))
 def spawn(w,cls,v):

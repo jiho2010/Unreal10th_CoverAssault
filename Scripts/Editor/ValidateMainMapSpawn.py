@@ -28,7 +28,7 @@ try:
  pf=json.loads((T/'Scripts/Editor/Data/MainMapMovePointIntegration.json').read_text(encoding='utf-8'))
  for row in pf['points']:
   point=bytag[row['tag']][0];assert isinstance(point,unreal.MovePoint) and not point.is_occupied() and point.get_current_drone() is None and point.get_editor_property('can_spawn')
-  assert compare_vec(vals(point.get_target_location(),('x','y','z')),row['location'])
+  assert compare_vec(vals(point.get_move_location(),('x','y','z')),row['location'])
  covers=json.loads((T/'Scripts/Editor/Data/MainMapCoverIntegration.json').read_text(encoding='utf-8'))
  for row in covers['placements']:validate_cover(bytag[row['tag']][0],row,next(x for x in covers['original'] if x['name']==row['name']))
  walls=json.loads((T/'Scripts/Editor/Data/MainMapWallIntegration.json').read_text(encoding='utf-8'))

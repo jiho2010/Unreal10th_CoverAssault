@@ -26,4 +26,6 @@ protected:
 private:
     TSet<TWeakObjectPtr<ACoverActor>> Candidates;
     UPROPERTY(Transient) TWeakObjectPtr<ACoverActor> CurrentCover;
+    // Player's lane X recorded on entry; ExitCover returns here instead of a fixed world X.
+    double ExitLaneX = 0.0;
 };

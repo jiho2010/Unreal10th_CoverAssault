@@ -11,7 +11,7 @@ level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 
 def check(ok, name):
     report['checks'].append(dict(name=name, passed=bool(ok)))
-    unreal.log('CA_MAP_POINTS_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
+    unreal.log('COVERASSAULT_MAP_POINTS_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
     if not ok:
         raise AssertionError(name)
 
@@ -27,7 +27,7 @@ def finish():
         handle = None
     if level.is_in_play_in_editor():
         level.editor_request_end_play()
-    unreal.log('CA_MAP_POINTS_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
+    unreal.log('COVERASSAULT_MAP_POINTS_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
     unreal.EditorPythonScripting.set_keep_python_script_alive(False)
     unreal.SystemLibrary.quit_editor()
 
@@ -51,7 +51,7 @@ def validate_point(a,row):
  assert compare_vec(vals(a.get_actor_location(),('x','y','z')),row['location'])
  assert compare_vec(vals(a.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],True)
  assert compare_vec(vals(a.get_actor_scale3d(),('x','y','z')),row['scale'])
- assert compare_vec(vals(a.get_target_location(),('x','y','z')),row['location'])
+ assert compare_vec(vals(a.get_move_location(),('x','y','z')),row['location'])
  assert not a.is_occupied() and a.get_current_drone() is None and a.get_editor_property('can_spawn')==row['can_spawn']
  return True
 

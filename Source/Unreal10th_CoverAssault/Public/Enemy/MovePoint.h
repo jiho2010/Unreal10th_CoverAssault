@@ -11,13 +11,16 @@ public:
     AMovePoint();
     // Original data field; the original spawn manager filters only occupancy.
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="MovePoint") bool bCanSpawn = true;
-    UFUNCTION(BlueprintPure) FVector GetTargetLocation() const { return GetActorLocation(); }
+    // Named GetMoveLocation so it does not hide AActor::GetTargetLocation(AActor*).
+    UFUNCTION(BlueprintPure) FVector GetMoveLocation() const { return GetActorLocation(); }
     UFUNCTION(BlueprintPure) bool IsOccupied() const { return bOccupied; }
     UFUNCTION(BlueprintPure) AActor* GetCurrentDrone() const { return CurrentDrone.Get(); }
-    UFUNCTION(BlueprintCallable) bool TryReserve();
-    UFUNCTION(BlueprintCallable) bool BindDrone(AActor* Drone);
-    UFUNCTION(BlueprintCallable) bool CancelReservation();
-    UFUNCTION(BlueprintCallable) bool ReleaseDrone(AActor* Drone);
+    // Reservation protocol owned by ASpawnManager/AEnemyDrone. BlueprintProtected keeps other
+    // Blueprints from calling it and breaking occupancy; editor Python tests can still reach it.
+    UFUNCTION(BlueprintCallable, meta=(BlueprintProtected="true")) bool TryReserve();
+    UFUNCTION(BlueprintCallable, meta=(BlueprintProtected="true")) bool BindDrone(AActor* Drone);
+    UFUNCTION(BlueprintCallable, meta=(BlueprintProtected="true")) bool CancelReservation();
+    UFUNCTION(BlueprintCallable, meta=(BlueprintProtected="true")) bool ReleaseDrone(AActor* Drone);
 protected:
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:

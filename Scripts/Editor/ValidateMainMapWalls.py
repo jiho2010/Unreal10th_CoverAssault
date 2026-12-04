@@ -50,4 +50,4 @@ try:
 except Exception:r['errors'].append(traceback.format_exc())
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf-8')
 if not r['success']:raise RuntimeError('Integrated wall map validation failed; see '+str(out))
-print('CA_MAINMAP_WALLS',r['walls_passed'],'environment',r['environment_passed'],'pending',len(r['pending_original_actor_tags']))
+print('COVERASSAULT_MAINMAP_WALLS',r['walls_passed'],'environment',r['environment_passed'],'pending',len(r['pending_original_actor_tags']))

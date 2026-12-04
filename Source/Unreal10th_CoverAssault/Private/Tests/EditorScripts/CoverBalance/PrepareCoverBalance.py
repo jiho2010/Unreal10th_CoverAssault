@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,shutil
 P=Path(r'C:\ChoeJiho\UnrealProjects\Unreal10th_CoverAssault');B=Path(r'C:\Users\user2\Desktop\CoverAssault');S=B/'Validation/Balance/COVER-HP-HALF-01';S.mkdir(parents=True,exist_ok=False)
-for rel in ['Source/Unreal10th_CoverAssault/Private/Cover/CoverActor.cpp','Content/CoverAssault/Blueprints/BP_CACover.uasset','Content/Map/Lv_MainMap.umap']:
+for rel in ['Source/Unreal10th_CoverAssault/Private/Cover/CoverActor.cpp','Content/CoverAssault/Blueprints/BP_Cover.uasset','Content/Map/Lv_MainMap.umap']:
     out=S/'Before'/rel;out.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(P/rel,out)
 source=max(Path(r'C:\Users\user2\.codex\sessions').rglob('*01a2163f-027b-7d63-aad8-5c154a7401fe*.jsonl'),key=lambda p:p.stat().st_mtime);rows=[]
 for i,line in enumerate(source.open(encoding='utf-8'),1):

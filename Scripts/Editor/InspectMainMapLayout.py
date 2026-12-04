@@ -35,6 +35,6 @@ result = dict(total=len(results), passed=sum(r['passed'] for r in results),
     legacy_blueprint_actors_not_validated=22, results=results)
 output = root / 'Saved/Validation/MainMapLayout.json'
 output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
-print('CA_MAINMAP_LAYOUT', result['passed'], '/', result['total'], 'map unchanged', result['map_sha256_unchanged'])
+print('COVERASSAULT_MAINMAP_LAYOUT', result['passed'], '/', result['total'], 'map unchanged', result['map_sha256_unchanged'])
 if result['passed'] != result['total'] or before != after:
     raise RuntimeError('Main map environment layout mismatch')

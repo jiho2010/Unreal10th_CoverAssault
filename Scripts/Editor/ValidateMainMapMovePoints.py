@@ -14,7 +14,7 @@ def validate_point(a,row):
  assert compare_vec(vals(a.get_actor_location(),('x','y','z')),row['location'])
  assert compare_vec(vals(a.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],True)
  assert compare_vec(vals(a.get_actor_scale3d(),('x','y','z')),row['scale'])
- assert compare_vec(vals(a.get_target_location(),('x','y','z')),row['location'])
+ assert compare_vec(vals(a.get_move_location(),('x','y','z')),row['location'])
  assert not a.is_occupied() and a.get_current_drone() is None and a.get_editor_property('can_spawn')==row['can_spawn']
  return True
 

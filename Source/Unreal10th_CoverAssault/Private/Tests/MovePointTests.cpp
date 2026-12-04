@@ -56,9 +56,9 @@ bool FMovePointReservationTest::RunTest(const FString& Parameters)
         || !TestNotNull(TEXT("Drone test actor spawns"), Drone)) return false;
     TestFalse(TEXT("New point is free"), Point->IsOccupied());
     TestNull(TEXT("New point has no drone"), Point->GetCurrentDrone());
-    TestTrue(TEXT("Target is the point actor world location"), Point->GetTargetLocation().Equals(FVector(120, -340, 250)));
+    TestTrue(TEXT("Target is the point actor world location"), Point->GetMoveLocation().Equals(FVector(120, -340, 250)));
     Point->SetActorLocation(FVector(-20, 50, 310));
-    TestTrue(TEXT("Target follows an edited point location"), Point->GetTargetLocation().Equals(FVector(-20, 50, 310)));
+    TestTrue(TEXT("Target follows an edited point location"), Point->GetMoveLocation().Equals(FVector(-20, 50, 310)));
     TestFalse(TEXT("Binding without a reservation fails"), Point->BindDrone(Drone));
     TestTrue(TEXT("First reservation succeeds"), Point->TryReserve());
     TestTrue(TEXT("Reserved point is unavailable"), Point->IsOccupied());

@@ -34,8 +34,8 @@ $report = Get-Content -LiteralPath (Join-Path $reportRoot 'index.json') -Raw | C
 if ($report.failed -ne 0 -or $report.succeeded -ne 3) { throw 'Unexpected life test report' }
 
 $smokeLog = Join-Path $validation 'FoundationSmoke.log'
-& $editor $project '/Game/CoverAssault/Maps/L_CAPrototype' @shared '-game' '-RenderOffscreen' '-FoundationSmoke' *> $smokeLog
-if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $smokeLog -SimpleMatch 'CA_SMOKE_RESULT=PASSED')) {
+& $editor $project '/Game/CoverAssault/Maps/L_Prototype' @shared '-game' '-RenderOffscreen' '-FoundationSmoke' *> $smokeLog
+if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $smokeLog -SimpleMatch 'COVERASSAULT_SMOKE_RESULT=PASSED')) {
     throw "Runtime integration check failed: $smokeLog"
 }
 Write-Output 'Foundation checks passed. See Saved/Validation and Saved/Automation/Foundation.'

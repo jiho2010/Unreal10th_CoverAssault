@@ -24,6 +24,10 @@ public:
     float RespawnDelay = 5.0f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Cover|Appearance") FLinearColor HealthBarColor = FLinearColor(0.704348f,0.451776f,0.f,1.f);
     UFUNCTION(BlueprintPure) bool IsAvailable() const;
+    // Presentation hooks for Blueprint children (hit sparks, debris, break/respawn sounds).
+    UFUNCTION(BlueprintImplementableEvent, Category="Cover|Presentation") void OnCoverHealthChanged(float CurrentHealth, float MaximumHealth);
+    UFUNCTION(BlueprintImplementableEvent, Category="Cover|Presentation") void OnCoverBroken();
+    UFUNCTION(BlueprintImplementableEvent, Category="Cover|Presentation") void OnCoverRestored();
     FTransform GetCoverTransform() const;
     bool TryOccupy(UCoverComponent* CoverUser);
     void Release(UCoverComponent* CoverUser);

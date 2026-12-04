@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-player = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAPlayer')
-controller = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAPlayerController')
-mode = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAGameMode')
+player = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Player')
+controller = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_MainPlayerController')
+mode = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_MainGameMode')
 cdo = unreal.get_default_object(player.generated_class())
 mesh = cdo.get_component_by_class(unreal.SkeletalMeshComponent)
 health = cdo.get_component_by_class(unreal.HealthComponent)
@@ -23,12 +23,12 @@ checks = {
     'game_mode_pawn': unreal.get_default_object(mode.generated_class()).get_editor_property('default_pawn_class') == player.generated_class(),
     'game_mode_controller': unreal.get_default_object(mode.generated_class()).get_editor_property('player_controller_class') == controller.generated_class(),
 }
-world = unreal.EditorLoadingAndSavingUtils.load_map('/Game/CoverAssault/Maps/L_CAPrototype')
+world = unreal.EditorLoadingAndSavingUtils.load_map('/Game/CoverAssault/Maps/L_Prototype')
 checks['map_game_mode'] = world.get_world_settings().get_editor_property('default_game_mode') == mode.generated_class()
 output = root / 'Saved/Validation'
 output.mkdir(parents=True, exist_ok=True)
 (output / 'FoundationAssetReload.json').write_text(json.dumps(checks, indent=2), encoding='utf-8')
 for name, ok in checks.items():
-    print('CA_ASSET_CHECK', name, ok)
+    print('COVERASSAULT_ASSET_CHECK', name, ok)
 if not all(checks.values()):
     raise RuntimeError('Serialized foundation asset validation failed')

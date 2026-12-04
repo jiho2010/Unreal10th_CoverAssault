@@ -172,7 +172,7 @@ namespace FoundationSmoke
             bFailed |= !bCondition;
             const FString Line = FString::Printf(TEXT("%s %s\n"), bCondition ? TEXT("PASS") : TEXT("FAIL"), Description);
             Report += Line;
-            UE_LOG(LogTemp, Display, TEXT("CA_SMOKE %s"), *Line);
+            UE_LOG(LogTemp, Display, TEXT("COVERASSAULT_SMOKE %s"), *Line);
             return bCondition;
         }
         void VerifyCameraTimelines(APlayerCharacter* Pawn)
@@ -233,7 +233,7 @@ namespace FoundationSmoke
         {
             Phase = EPhase::Finished;
             FFileHelper::SaveStringToFile(Report, *(FPaths::ProjectSavedDir() / TEXT("FoundationSmoke.txt")));
-            UE_LOG(LogTemp, Display, TEXT("CA_SMOKE_RESULT=%s"), bFailed ? TEXT("FAILED") : TEXT("PASSED"));
+            UE_LOG(LogTemp, Display, TEXT("COVERASSAULT_SMOKE_RESULT=%s"), bFailed ? TEXT("FAILED") : TEXT("PASSED"));
             FPlatformMisc::RequestExitWithStatus(false, bFailed ? 1 : 0);
         }
     };

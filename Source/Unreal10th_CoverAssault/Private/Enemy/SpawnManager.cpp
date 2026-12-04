@@ -8,6 +8,17 @@
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
+#if WITH_EDITOR
+#include "Misc/DataValidation.h"
+
+EDataValidationResult ASpawnManager::IsDataValid(FDataValidationContext& Context) const
+{
+    EDataValidationResult Result = Super::IsDataValid(Context);
+    if (!HasAnyFlags(RF_ClassDefaultObject) && (!DroneClass || DroneClass->HasAnyClassFlags(CLASS_Native)))
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "SpawnDroneClass", "DroneClass is empty or the mesh-less native AEnemyDrone; assign BP_EnemyDrone."));
+    return Result;
+}
+#endif
 
 ASpawnManager::ASpawnManager()
 {
@@ -97,7 +108,7 @@ bool ASpawnManager::SpawnAtPoint(AMovePoint* Point)
     // The manager's editor rotation is not the drone's initial facing.
     // Use the player immediately, before BeginPlay and the launch delay.
     const APawn* Player = UGameplayStatics::GetPlayerPawn(this, 0);
-    FVector Facing = (Player ? Player->GetActorLocation() : Point->GetTargetLocation()) - SpawnLocation;
+    FVector Facing = (Player ? Player->GetActorLocation() : Point->GetMoveLocation()) - SpawnLocation;
     Facing.Z = 0.f;
     if (!Facing.IsNearlyZero()) SpawnTransform.SetRotation(Facing.Rotation().Quaternion());
     AEnemyDrone* Drone = GetWorld()->SpawnActorDeferred<AEnemyDrone>(DroneClass, SpawnTransform,

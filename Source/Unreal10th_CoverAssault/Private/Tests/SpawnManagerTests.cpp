@@ -79,7 +79,7 @@ bool FSpawnManagerInitialTest::RunTest(const FString& Parameters)
     AMovePoint* Point = Scope.Spawn<AMovePoint>(FVector(1000, 50, 100));
     ASpawnManager* Manager = SpawnManagerTests::Manager(Scope, true);
     if (!Point || !Manager) { AddError(TEXT("Spawn setup failed")); return false; }
-    TestEqual(TEXT("Original interval defaults to half a second"), Manager->SpawnInterval, 0.5f);
+    TestEqual(TEXT("Interval defaults to 0.8 seconds"), Manager->SpawnInterval, 0.8f);
     TestEqual(TEXT("First spawn happens in BeginPlay without waiting for interval"), Manager->GetTotalSpawnedCount(), 1);
     TestEqual(TEXT("One point requires one attempt"), Manager->GetSpawnAttemptCount(), 1);
     TestEqual(TEXT("Successful spawn records no failure"), Manager->GetFailedSpawnCount(), 0);

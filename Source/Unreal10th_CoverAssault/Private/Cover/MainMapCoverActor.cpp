@@ -5,6 +5,39 @@
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInterface.h"
 #include "UObject/ConstructorHelpers.h"
+#if WITH_EDITOR
+#include "Misc/DataValidation.h"
+#endif
+
+void AMainMapCoverActor::ApplyCoverMaterial()
+{
+    if (!CoverMaterial) return;
+    CoverMesh->SetMaterial(0, CoverMaterial);
+    BaseMesh->SetMaterial(0, CoverMaterial);
+}
+
+void AMainMapCoverActor::OnConstruction(const FTransform& Transform)
+{
+    Super::OnConstruction(Transform);
+    ApplyCoverMaterial();
+}
+
+// Cooked builds do not rerun construction for level actors, so apply again at load.
+void AMainMapCoverActor::PostInitializeComponents()
+{
+    Super::PostInitializeComponents();
+    ApplyCoverMaterial();
+}
+
+#if WITH_EDITOR
+EDataValidationResult AMainMapCoverActor::IsDataValid(FDataValidationContext& Context) const
+{
+    EDataValidationResult Result = Super::IsDataValid(Context);
+    if (!HasAnyFlags(RF_ClassDefaultObject) && !CoverMaterial)
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "CoverMaterial", "CoverMaterial is not assigned; this cover renders with the default material."));
+    return Result;
+}
+#endif
 
 AMainMapCoverActor::AMainMapCoverActor()
 {
@@ -28,11 +61,9 @@ AMainMapCoverActor::AMainMapCoverActor()
     BaseMesh->SetRelativeScale3D(FVector(1.2, 1.1666666666666665, 0.41666666666666663));
     BaseMesh->SetCollisionProfileName(TEXT("BlockAllDynamic"));
     BaseMesh->SetGenerateOverlapEvents(true);
+    // Engine basic shape only: a placeholder primitive, not a game asset.
     static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> Material(TEXT("/Game/As/TreatmentStation/Materials/MaterialInstance/MI_Concrete_2.MI_Concrete_2"));
     BaseMesh->SetStaticMesh(Cube.Object);
-    CoverMesh->SetMaterial(0, Material.Object);
-    BaseMesh->SetMaterial(0, Material.Object);
     HealthBarWidget->SetCollisionProfileName(TEXT("UI"));
     HealthBarWidget->SetGenerateOverlapEvents(true);
 }

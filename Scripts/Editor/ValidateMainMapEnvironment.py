@@ -45,6 +45,6 @@ result = dict(passed=sum(r['redirected_to_same_object'] and r['material_links_va
 output = root / 'Saved/Validation/MainMapEnvironment.json'
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
-print('CA_MAINMAP_ENVIRONMENT', result['passed'], '/', result['total'])
+print('COVERASSAULT_MAINMAP_ENVIRONMENT', result['passed'], '/', result['total'])
 if result['passed'] != result['total']:
     raise RuntimeError('Main map environment redirect or material link validation failed')

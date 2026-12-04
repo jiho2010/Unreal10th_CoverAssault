@@ -17,7 +17,23 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "TimerManager.h"
-#include "UObject/ConstructorHelpers.h"
+#if WITH_EDITOR
+#include "Misc/DataValidation.h"
+#endif
+
+#if WITH_EDITOR
+EDataValidationResult AEnemyDrone::IsDataValid(FDataValidationContext& Context) const
+{
+    EDataValidationResult Result = Super::IsDataValid(Context);
+    // Only Blueprint children carry the real assets; the native class is a code fallback.
+    if (GetClass()->HasAnyClassFlags(CLASS_Native)) return Result;
+    if (!GetMesh() || !GetMesh()->GetSkeletalMeshAsset())
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "DroneMesh", "Drone skeletal mesh is not assigned; the drone will be invisible."));
+    if (!MissileClass || MissileClass->HasAnyClassFlags(CLASS_Native))
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "DroneMissileClass", "MissileClass is empty or the mesh-less native AEnemyMissile; assign BP_EnemyMissile."));
+    return Result;
+}
+#endif
 
 AEnemyDrone::AEnemyDrone()
 {
@@ -53,10 +69,7 @@ AEnemyDrone::AEnemyDrone()
     GetMesh()->SetRelativeLocation(FVector(10, 0, 0));
     GetMesh()->SetRelativeRotation(FRotator(0, -90, 0));
     GetMesh()->SetRelativeScale3D(FVector(0.5));
-    static ConstructorHelpers::FObjectFinder<USkeletalMesh> MeshAsset(TEXT("/Game/As/Sphere_Drone/Meshes/SK_SphereDrone.SK_SphereDrone"));
-    static ConstructorHelpers::FObjectFinder<UMaterialInterface> White(TEXT("/Game/As/Sphere_Drone/Materials/M_White.M_White"));
-    GetMesh()->SetSkeletalMeshAsset(MeshAsset.Object);
-    GetMesh()->SetMaterial(0, White.Object);
+    // Mesh and material are assigned in BP_EnemyDrone; C++ keeps only the component layout.
 }
 
 void AEnemyDrone::BeginPlay()
@@ -119,7 +132,7 @@ void AEnemyDrone::StartMovement()
     if (!IsValid(Point) || Point->IsActorBeingDestroyed()) { FinishMovement(false); return; }
     AttackTarget = Cast<APlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
     MovementState = EDroneMovementState::Moving;
-    if (!FlightComponent->FlyTo(Point->GetTargetLocation(), AcceptanceRadius)) FinishMovement(false);
+    if (!FlightComponent->FlyTo(Point->GetMoveLocation(), AcceptanceRadius)) FinishMovement(false);
 }
 
 void AEnemyDrone::FinishMovement(bool bSuccess)

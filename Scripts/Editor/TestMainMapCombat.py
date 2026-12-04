@@ -11,7 +11,7 @@ level=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 
 def check(ok,name):
     report['checks'].append(dict(name=name,passed=bool(ok)))
-    unreal.log('CA_MAIN_COMBAT '+('PASS ' if ok else 'FAIL ')+name)
+    unreal.log('COVERASSAULT_MAIN_COMBAT '+('PASS ' if ok else 'FAIL ')+name)
     if not ok:raise AssertionError(name)
 
 def health(a):return a.get_component_by_class(unreal.HealthComponent).get_current_health()

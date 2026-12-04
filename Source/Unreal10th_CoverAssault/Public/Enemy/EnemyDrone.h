@@ -45,6 +45,9 @@ public:
     UFUNCTION(BlueprintPure) AMovePoint* GetMovePoint() const { return MovePoint.Get(); }
     UFUNCTION(BlueprintPure) EDroneMovementState GetMovementState() const { return MovementState; }
     UFUNCTION(BlueprintPure) bool IsArrived() const { return MovementState == EDroneMovementState::Arrived; }
+#if WITH_EDITOR
+    virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
+#endif
 protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;

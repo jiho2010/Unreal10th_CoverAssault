@@ -29,12 +29,15 @@ bool UCoverComponent::TryEnterCover(ACoverActor* Cover)
     if (!Character || !Character->IsAlive() || IsInCover() || !IsValid(Cover)
         || (Character->GetWeapon() && Character->GetWeapon()->IsReloading()) || !Cover->TryOccupy(this)) return false;
     const FTransform Anchor = Cover->GetCoverTransform();
+    // Remember the lane the player walked on, so exiting returns there on any map.
+    const double LaneX = Character->GetActorLocation().X;
     if (!Character->SetActorLocationAndRotation(Anchor.GetLocation(), Anchor.Rotator(), false, nullptr, ETeleportType::None))
     {
         Cover->Release(this);
         return false;
     }
     CurrentCover = Cover;
+    ExitLaneX = LaneX;
     Character->SetAiming(false);
     Character->StopJumping();
     Character->GetCharacterMovement()->StopMovementImmediately();
@@ -51,7 +54,7 @@ bool UCoverComponent::ExitCover(bool bForced)
     if (Character)
     {
         FVector Location = Character->GetActorLocation();
-        Location.X = 0.0;
+        Location.X = ExitLaneX;
         // Original OutCover changes location without sweeping or changing rotation.
         Character->SetActorLocation(Location, false, nullptr, ETeleportType::None);
     }

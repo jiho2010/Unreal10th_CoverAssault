@@ -11,7 +11,7 @@ level = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 
 def check(ok, name):
     report['checks'].append(dict(name=name, passed=bool(ok)))
-    unreal.log('CA_SPAWN_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
+    unreal.log('COVERASSAULT_SPAWN_CHECK ' + ('PASS ' if ok else 'FAIL ') + name)
     if not ok:
         raise AssertionError(name)
 
@@ -27,7 +27,7 @@ def finish():
         handle = None
     if level.is_in_play_in_editor():
         level.editor_request_end_play()
-    unreal.log('CA_SPAWN_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
+    unreal.log('COVERASSAULT_SPAWN_RESULT=' + ('PASSED' if report['success'] else 'FAILED'))
     unreal.EditorPythonScripting.set_keep_python_script_alive(False)
     unreal.SystemLibrary.quit_editor()
 

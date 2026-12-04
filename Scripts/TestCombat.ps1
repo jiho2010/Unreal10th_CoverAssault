@@ -20,8 +20,8 @@ $assetLog = Join-Path $validation 'CombatAssetReload.log'
 & $editor $project @shared '-EnablePlugins=PythonScriptPlugin' '-run=pythonscript' "-Script=$PSScriptRoot\Editor\ValidateCombatAssets.py" *> $assetLog
 if ($LASTEXITCODE -ne 0) { throw "Combat asset check failed: $assetLog" }
 $combatLog = Join-Path $validation 'CombatSmoke.log'
-& $editor $project '/Game/CoverAssault/Maps/L_CAPrototype' @shared '-game' '-RenderOffscreen' '-CombatSmoke' *> $combatLog
-if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $combatLog -SimpleMatch 'CA_COMBAT_RESULT=PASSED')) { throw "Combat integration failed: $combatLog" }
+& $editor $project '/Game/CoverAssault/Maps/L_Prototype' @shared '-game' '-RenderOffscreen' '-CombatSmoke' *> $combatLog
+if ($LASTEXITCODE -ne 0 -or !(Select-String -LiteralPath $combatLog -SimpleMatch 'COVERASSAULT_COMBAT_RESULT=PASSED')) { throw "Combat integration failed: $combatLog" }
 if (!$SkipFoundation) {
     & (Join-Path $PSScriptRoot 'TestFoundation.ps1') -EngineRoot $EngineRoot -ReportDirectory $ReportDirectory -SkipBuild
     if (!$?) { throw 'Foundation regression failed' }

@@ -1,9 +1,9 @@
 import unreal, json
 from pathlib import Path
 root = Path(__file__).resolve().parents[2]
-player = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CAPlayer')
-weapon = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CARifle')
-cover = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_CACover')
+player = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Player')
+weapon = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Rifle')
+cover = unreal.load_asset('/Game/CoverAssault/Blueprints/BP_Cover')
 cdo = unreal.get_default_object(player.generated_class())
 wcdo = unreal.get_default_object(weapon.generated_class())
 ccdo = unreal.get_default_object(cover.generated_class())
@@ -27,11 +27,11 @@ checks['cover_health_widget_layout'] = bool(health_widget and health_widget.get_
     and health_widget.get_editor_property('draw_size') == unreal.IntPoint(200, 5)
     and health_widget.get_editor_property('relative_location') == unreal.Vector(0, 0, 170)
     and abs(abs(health_widget.get_editor_property('relative_rotation').yaw) - 180) < .001)
-world = unreal.EditorLoadingAndSavingUtils.load_map('/Game/CoverAssault/Maps/L_CAPrototype')
+world = unreal.EditorLoadingAndSavingUtils.load_map('/Game/CoverAssault/Maps/L_Prototype')
 placed = [a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors() if isinstance(a, unreal.CoverActor)]
 checks['placed_cover_and_targets'] = len(placed) == 5
 output = root/'Saved/Validation'
 output.mkdir(parents=True, exist_ok=True)
 (output/'CombatAssetReload.json').write_text(json.dumps(checks, indent=2), encoding='utf-8')
-for name, ok in checks.items(): print('CA_COMBAT_ASSET_CHECK', name, ok)
+for name, ok in checks.items(): print('COVERASSAULT_COMBAT_ASSET_CHECK', name, ok)
 if not all(checks.values()): raise RuntimeError('Combat asset validation failed')

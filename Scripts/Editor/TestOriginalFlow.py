@@ -5,7 +5,7 @@ m=re.search(r'-OriginalFlowReport="?([^"\s]+)',unreal.SystemLibrary.get_command_
 r=dict(checks=[],errors=[],trace=[]);s=dict(phase='menu',started=time.monotonic());handle=None
 level=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 def check(ok,name):
-    r['checks'].append(dict(name=name,passed=bool(ok)));unreal.log('CA_FLOW '+('PASS ' if ok else 'FAIL ')+name)
+    r['checks'].append(dict(name=name,passed=bool(ok)));unreal.log('COVERASSAULT_FLOW '+('PASS ' if ok else 'FAIL ')+name)
     if not ok:raise AssertionError(name)
 def phase(name,t):s.update(phase=name,at=t);r['trace'].append(dict(phase=name,time=t))
 def finish():

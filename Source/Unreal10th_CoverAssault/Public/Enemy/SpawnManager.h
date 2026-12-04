@@ -23,6 +23,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Spawn", meta=(ClampMin="0.01", Units="s")) float SpawnRetryDelay = 0.5f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Spawn") TSubclassOf<AEnemyDrone> DroneClass;
     UFUNCTION(BlueprintCallable) bool StartInitialSpawning();
+#if WITH_EDITOR
+    // Flags placed managers that would spawn the mesh-less native drone.
+    virtual EDataValidationResult IsDataValid(FDataValidationContext& Context) const override;
+#endif
     UFUNCTION(BlueprintPure) bool IsInitialSpawning() const { return bInitialSpawning; }
     UFUNCTION(BlueprintPure) int32 GetInitialPointCount() const { return InitialPointCount; }
     UFUNCTION(BlueprintPure) int32 GetSpawnAttemptCount() const { return SpawnAttempts; }

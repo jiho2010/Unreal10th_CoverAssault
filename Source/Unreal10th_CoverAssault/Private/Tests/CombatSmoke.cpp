@@ -311,7 +311,7 @@ namespace CombatSmoke
             bFailed |= !Condition;
             const FString Line = FString::Printf(TEXT("%s %s\n"), Condition ? TEXT("PASS") : TEXT("FAIL"), Description);
             Report += Line;
-            UE_LOG(LogTemp, Display, TEXT("CA_COMBAT %s"), *Line);
+            UE_LOG(LogTemp, Display, TEXT("COVERASSAULT_COMBAT %s"), *Line);
             return Condition;
         }
         void Capture(const TCHAR* Name)
@@ -324,7 +324,7 @@ namespace CombatSmoke
         {
             Phase = EPhase::Done;
             FFileHelper::SaveStringToFile(Report, *(FPaths::ProjectSavedDir() / TEXT("CombatSmoke.txt")));
-            UE_LOG(LogTemp, Display, TEXT("CA_COMBAT_RESULT=%s"), bFailed ? TEXT("FAILED") : TEXT("PASSED"));
+            UE_LOG(LogTemp, Display, TEXT("COVERASSAULT_COMBAT_RESULT=%s"), bFailed ? TEXT("FAILED") : TEXT("PASSED"));
             FPlatformMisc::RequestExitWithStatus(false, bFailed ? 1 : 0);
         }
     };

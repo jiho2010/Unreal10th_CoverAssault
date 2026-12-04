@@ -1,7 +1,9 @@
 #include "Character/PlayerCharacter.h"
 #include "Animation/AnimMontage.h"
 #include "TimerManager.h"
-#include "UObject/ConstructorHelpers.h"
+#if WITH_EDITOR
+#include "Misc/DataValidation.h"
+#endif
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -35,8 +37,7 @@ APlayerCharacter::APlayerCharacter()
     Movement->RotationRate = FRotator(0.0f, 500.0f, 0.0f);
     Movement->bOrientRotationToMovement = true;
 
-    static ConstructorHelpers::FObjectFinder<UAnimMontage> DeathAsset(TEXT("/Game/Characters/Mannequins/Anims/Death/AM_Death.AM_Death"));
-    DeathMontage = DeathAsset.Object;
+    // Native fallback keeps code-only tests working; the real rifle is set in BP_Player.
     WeaponClass = AWeapon::StaticClass();
     CoverComponent = CreateDefaultSubobject<UCoverComponent>(TEXT("CoverComponent"));
     HealthComponent = CreateDefaultSubobject<UHealthComponent>(TEXT("HealthComponent"));
@@ -199,7 +200,11 @@ float APlayerCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Damag
         return 0.0f;
     }
     // HealthComponent receives OnTakeAnyDamage from the parent damage route.
-    return Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+    const float HealthBefore = HealthComponent->GetCurrentHealth();
+    const float Result = Super::TakeDamage(DamageAmount, DamageEvent, EventInstigator, DamageCauser);
+    const float Applied = HealthBefore - HealthComponent->GetCurrentHealth();
+    if (Applied > 0.0f) OnDamaged(Applied, HealthComponent->GetCurrentHealth());
+    return Result;
 }
 
 void APlayerCharacter::HandleHealthDepleted()
@@ -216,6 +221,7 @@ void APlayerCharacter::HandleHealthDepleted()
     if (DeathMontage) PlayAnimMontage(DeathMontage, 1.0f);
     // Original PlayMontage exec -> Delay(2): independent of montage completion.
     GetWorldTimerManager().SetTimer(DeathResultTimer, this, &APlayerCharacter::CompleteDeath, FMath::Max(0.01f,DeathResultDelay), false);
+    OnDied();
 }
 
 void APlayerCharacter::CompleteDeath()
@@ -228,7 +234,21 @@ void APlayerCharacter::CompleteDeath()
 void APlayerCharacter::Fire() { if (Weapon) Weapon->TryFire(); }
 void APlayerCharacter::Reload() { if (Weapon) Weapon->TryReload(); }
 void APlayerCharacter::ToggleCover() { CoverComponent->ToggleCover(); }
-void APlayerCharacter::HandleCoverChanged(bool bInCover) { IsInCover = bInCover; }
+void APlayerCharacter::HandleCoverChanged(bool bInCover) { IsInCover = bInCover; OnCoverStateChanged(bInCover); }
+
+#if WITH_EDITOR
+EDataValidationResult APlayerCharacter::IsDataValid(FDataValidationContext& Context) const
+{
+    EDataValidationResult Result = Super::IsDataValid(Context);
+    // Only Blueprint children carry the real assets; the native class is a code fallback.
+    if (GetClass()->HasAnyClassFlags(CLASS_Native)) return Result;
+    if (!WeaponClass || WeaponClass->HasAnyClassFlags(CLASS_Native))
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "PlayerWeaponClass", "WeaponClass is empty or the mesh-less native AWeapon; assign a weapon Blueprint (e.g. BP_Rifle)."));
+    if (!DeathMontage)
+        Context.AddWarning(NSLOCTEXT("CoverAssault", "PlayerDeathMontage", "DeathMontage is not assigned; the player will die without an animation."));
+    return Result;
+}
+#endif
 void APlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     GetWorldTimerManager().ClearTimer(DeathResultTimer);

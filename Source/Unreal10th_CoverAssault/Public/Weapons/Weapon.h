@@ -29,6 +29,10 @@ public:
     // Presentation hooks: Blueprint can add sound/VFX without replacing gameplay rules.
     UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Presentation") void OnWeaponFired();
     UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Presentation") void OnReloadStarted();
+    // Called once per reload: bCompleted is false when the reload was interrupted or cancelled.
+    UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Presentation") void OnReloadFinished(bool bCompleted);
+    // Called after OnWeaponFired when the shot trace hit something (impact VFX, decals, sound).
+    UFUNCTION(BlueprintImplementableEvent, Category="Weapon|Presentation") void OnShotHit(const FHitResult& Hit);
     UFUNCTION(BlueprintPure) int32 GetAmmo() const { return Ammo; }
     UFUNCTION(BlueprintPure) bool IsReloading() const { return bReloading; }
     UFUNCTION(BlueprintCallable) bool TryFire();
