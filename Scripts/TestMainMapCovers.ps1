@@ -8,7 +8,7 @@ $resultFile=Join-Path $review 'Reload.json'
 if (Test-Path -LiteralPath $resultFile) {throw 'Use a fresh report directory'}
 $argsList=@((Join-Path $root 'Unreal10th_CoverAssault.uproject'),'-unattended','-nullrhi','-nosound','-nop4',
  '-DisablePlugins=AllToolsets,ModelContextProtocol','-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities','-run=pythonscript',
- ('-script='+(Join-Path $PSScriptRoot 'Editor\ValidateMainMapCovers.py')),('-CAMainMapCoversReport='+$resultFile),('-abslog='+(Join-Path $review 'Reload.log')))
+ ('-script='+(Join-Path $PSScriptRoot 'Editor\ValidateMainMapCovers.py')),('-MainMapCoversReport='+$resultFile),('-abslog='+(Join-Path $review 'Reload.log')))
 & (Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe') @argsList *> (Join-Path $review 'ReloadRunner.log')
 $r=Get-Content -LiteralPath $resultFile -Raw | ConvertFrom-Json
 if (-not $r.success) {throw 'Cover reload validation failed'}
@@ -17,7 +17,7 @@ if (!$?) {throw 'Walls/environment regression failed'}
 $pie=Join-Path $review 'PIE.json'
 $editorArgs=@(('"'+(Join-Path $root 'Unreal10th_CoverAssault.uproject')+'"'),'-nullrhi','-unattended','-nosound','-nop4',
  '-DisablePlugins=AllToolsets,ModelContextProtocol','-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities',
- ('-ExecutePythonScript="'+(Join-Path $PSScriptRoot 'Editor\TestMainMapCovers.py')+'"'),('-CAMainMapCoversPIEReport="'+$pie+'"'),('-abslog="'+(Join-Path $review 'PIE.log')+'"'))
+ ('-ExecutePythonScript="'+(Join-Path $PSScriptRoot 'Editor\TestMainMapCovers.py')+'"'),('-MainMapCoversPIEReport="'+$pie+'"'),('-abslog="'+(Join-Path $review 'PIE.log')+'"'))
 $process=Start-Process -FilePath (Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor.exe') -ArgumentList $editorArgs -WindowStyle Hidden -PassThru
 $clock=[Diagnostics.Stopwatch]::StartNew()
 while (!$process.WaitForExit(1000)) {if ($clock.Elapsed.TotalSeconds -gt 200) {throw 'Cover PIE watchdog exceeded; inspect log'}}

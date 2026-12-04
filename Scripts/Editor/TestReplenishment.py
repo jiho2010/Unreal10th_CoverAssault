@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CAReplenishmentReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-ReplenishmentReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/Replenishment.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def health(a):
-    return a.get_component_by_class(unreal.CAHealthComponent).get_current_health()
+    return a.get_component_by_class(unreal.HealthComponent).get_current_health()
 
 def spawn(world, cls, location, rotation=unreal.Rotator()):
     transform=unreal.Transform(location=unreal.Vector(*location), rotation=rotation)
@@ -58,7 +58,7 @@ def counts(expected):
     check(state['hud'].get_displayed_kill_count()==expected,'HUD count is '+str(expected))
 
 def new_manager(world):
-    return spawn(world,unreal.CASpawnManager,(0,0,880))
+    return spawn(world,unreal.SpawnManager,(0,0,880))
 
 def tick(delta):
     try:
@@ -94,9 +94,9 @@ def tick(delta):
             a={k:current(world,n) for k,n in state['names'].items()}
             if not all(a.values()):return
             player=unreal.GameplayStatics.get_player_character(world,0);pc=unreal.GameplayStatics.get_player_controller(world,0)
-            if not isinstance(player,unreal.CAPlayerCharacter) or not pc:return
+            if not isinstance(player,unreal.PlayerCharacter) or not pc:return
             hud=pc.get_hud()
-            if not isinstance(hud,unreal.CAHUD):return
+            if not isinstance(hud,unreal.MainHUD):return
             path=unreal.NavigationSystemV1.find_path_to_location_synchronously(world,unreal.Vector(0,0,80),a['goal'].get_actor_location(),player)
             if not path or not path.is_valid() or path.is_partial():return
             a['player']=player;state['actors']=a;state['pc']=pc;state['hud']=hud;state['mode']=unreal.GameplayStatics.get_game_mode(world)
@@ -105,29 +105,29 @@ def tick(delta):
             check(a['manager'].get_editor_property('replenish_on_death'),'Replenishment enabled by default')
             check(a['manager'].start_initial_spawning(),'Initial batch starts')
             first=a['goal'].get_current_drone();name=first.get_name()
-            check(first.get_movement_state()==unreal.CADroneMovementState.WAITING,'Initial drone killed before movement and target acquisition')
+            check(first.get_movement_state()==unreal.DroneMovementState.WAITING,'Initial drone killed before movement and target acquisition')
             damage(world,first,100)
             counts(1)
             check(current(world,name) is None,'Lethal source removed')
             d=a['goal'].get_current_drone();a['drone']=d
-            check(isinstance(d,unreal.CAEnemyDrone) and d.get_name()!=name,'Point already owns a different replacement in same frame')
+            check(isinstance(d,unreal.EnemyDrone) and d.get_name()!=name,'Point already owns a different replacement in same frame')
             check(health(d)==100 and not d.is_dead(),'Replacement starts at full health')
             check((d.get_actor_location()-a['manager'].get_actor_location()).length()<1,'Early-death collision does not obstruct original spawn position')
             check(d.get_move_point()==a['goal'] and a['goal'].is_occupied(),'Replacement target and ownership agree')
             check(a['manager'].get_replacement_spawned_count()==1 and a['manager'].get_total_spawned_count()==2,'Exactly one immediate replacement counted')
             check(a['manager'].get_active_drone_count()==1,'Dying actor excluded from active count')
             check(a['manager'].get_spawn_attempt_count()==1,'Initial attempt counter is separate')
-            check(d.get_movement_state()==unreal.CADroneMovementState.WAITING,'Replacement uses original initial movement delay')
+            check(d.get_movement_state()==unreal.DroneMovementState.WAITING,'Replacement uses original initial movement delay')
             next_phase('delay',t);return
         a=state['actors'];manager=a['manager'];age=t-state['phase_time']
         if phase=='delay':
             if age<.7:return
-            check(a['drone'].get_movement_state()==unreal.CADroneMovementState.WAITING,'Replacement waits before original 1.5 second move delay')
+            check(a['drone'].get_movement_state()==unreal.DroneMovementState.WAITING,'Replacement waits before original 1.5 second move delay')
             check(manager.get_total_spawned_count()==2,'No duplicate delayed replacement')
             counts(1);next_phase('movement',t)
         elif phase=='movement':
             d=a['drone']
-            if d.get_movement_state()==unreal.CADroneMovementState.MOVING:state['observed_movement']=True
+            if d.get_movement_state()==unreal.DroneMovementState.MOVING:state['observed_movement']=True
             if not d.is_arrived():
                 if age>15:raise TimeoutError('Replacement did not arrive')
                 return
@@ -184,7 +184,7 @@ def tick(delta):
             next_phase('shutdown',t)
         elif phase=='shutdown':
             if age<.8:return
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAEnemyDrone))==0,'No replacements after manager shutdown')
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.EnemyDrone))==0,'No replacements after manager shutdown')
             counts(4)
             a['player'].set_editor_property('can_be_damaged',True);damage(world,a['player'],100)
             check(not state['mode'].is_run_over(),'Actual player death starts result delay')
@@ -195,10 +195,10 @@ def tick(delta):
             check(state['mode'].get_result_kill_count()==4 and state['hud'].get_displayed_result_count()==4,'Game-over result uses current four defeats')
             state['mode'].finish_run()
             check(state['mode'].get_result_kill_count()==4,'Repeated FinishRun does not reset result')
-            late=spawn(world,unreal.CAEnemyDrone,(0,1000,80));damage(world,late,100)
+            late=spawn(world,unreal.EnemyDrone,(0,1000,80));damage(world,late,100)
             counts(5)
             check(state['mode'].get_result_kill_count()==4 and state['hud'].get_displayed_result_count()==4,'Displayed result remains the snapshot from run end')
-            fresh=spawn(world,unreal.CAPlayerCharacter,(1000,1000,90))
+            fresh=spawn(world,unreal.PlayerCharacter,(1000,1000,90))
             check(fresh.get_defeated_enemy_count()==0,'Fresh player starts a new count at zero')
             report['real_rifle_rounds']=state['rifle_shots'];report['player_count']=a['player'].get_defeated_enemy_count();report['game_over_count']=state['mode'].get_result_kill_count()
             next_phase('done',t);finish()
@@ -208,12 +208,12 @@ def tick(delta):
 try:
     unreal.SystemLibrary.execute_console_command(None,'t.IdleWhenNotForeground 0');unreal.SystemLibrary.execute_console_command(None,'t.MaxFPS 120')
     world=unreal.EditorLoadingAndSavingUtils.new_blank_map(False);state['editor_world']=world
-    unreal.GameplayStatics.get_all_actors_of_class(world,unreal.WorldSettings)[0].set_editor_property('default_game_mode',unreal.CAGameMode)
+    unreal.GameplayStatics.get_all_actors_of_class(world,unreal.WorldSettings)[0].set_editor_property('default_game_mode',unreal.MainGameMode)
     sub=unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     floor=sub.spawn_actor_from_class(unreal.StaticMeshActor,unreal.Vector(0,0,-10));floor.get_component_by_class(unreal.StaticMeshComponent).set_static_mesh(unreal.load_asset('/Engine/BasicShapes/Cube'));floor.set_actor_scale3d(unreal.Vector(40,40,.2))
     bounds=sub.spawn_actor_from_class(unreal.NavMeshBoundsVolume,unreal.Vector(0,0,150));bounds.set_actor_scale3d(unreal.Vector(10,10,3))
     sub.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,-1200,90))
-    a={'goal':sub.spawn_actor_from_class(unreal.CAMovePoint,unreal.Vector(900,0,0)),'manager':sub.spawn_actor_from_class(unreal.CASpawnManager,unreal.Vector(0,0,880))}
+    a={'goal':sub.spawn_actor_from_class(unreal.MovePoint,unreal.Vector(900,0,0)),'manager':sub.spawn_actor_from_class(unreal.SpawnManager,unreal.Vector(0,0,880))}
     a['manager'].set_editor_property('auto_start_initial_spawn',False);state['names']={k:v.get_name() for k,v in a.items()}
     unreal.SystemLibrary.execute_console_command(world,'RebuildNavigation');handle=unreal.register_slate_post_tick_callback(tick);state['started']=time.monotonic()
 except Exception:

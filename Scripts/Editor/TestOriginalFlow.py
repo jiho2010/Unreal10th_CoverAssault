@@ -1,7 +1,7 @@
 import unreal,json,re,time,traceback,hashlib
 from pathlib import Path
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-m=re.search(r'-CAOriginalFlowReport="?([^"\s]+)',unreal.SystemLibrary.get_command_line());out=Path(m[1])
+m=re.search(r'-OriginalFlowReport="?([^"\s]+)',unreal.SystemLibrary.get_command_line());out=Path(m[1])
 r=dict(checks=[],errors=[],trace=[]);s=dict(phase='menu',started=time.monotonic());handle=None
 level=unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 def check(ok,name):
@@ -23,33 +23,33 @@ def tick(delta):
         w=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
         if not w:return
         t=unreal.GameplayStatics.get_time_seconds(w);pc=unreal.GameplayStatics.get_player_controller(w,0)
-        if not isinstance(pc,unreal.CAPlayerController):return
+        if not isinstance(pc,unreal.MainPlayerController):return
         ui=pc.get_flow_widget()
         if not ui:return
         name=s['phase'];age=t-s.get('at',0)
         if name=='menu':
             if t<.3:return
-            check(ui.get_screen()==unreal.CAUIScreen.START and pc.is_ui_only() and pc.get_editor_property('show_mouse_cursor'),'Default start map shows start menu with UIOnly and cursor')
+            check(ui.get_screen()==unreal.UIScreen.START and pc.is_ui_only() and pc.get_editor_property('show_mouse_cursor'),'Default start map shows start menu with UIOnly and cursor')
             check(unreal.GameplayStatics.get_player_character(w,0) is None,'Menu creates no gameplay character')
-            check(len(unreal.GameplayStatics.get_all_actors_of_class(w,unreal.CASpawnManager))==0,'Menu has no enemy spawning')
+            check(len(unreal.GameplayStatics.get_all_actors_of_class(w,unreal.SpawnManager))==0,'Menu has no enemy spawning')
             check(ui.get_displayed_text('TextBlock_2')=='Cover Assault','Original title text')
             check(ui.get_displayed_text('TextBlock_0')=='게임시작' and ui.get_displayed_text('TextBlock_1')=='조작법','Original start labels')
             ui.call_method('ManualClicked');phase('manual',t)
         elif name=='manual':
             if age<.1:return
-            check(ui.get_screen()==unreal.CAUIScreen.MANUAL and pc.is_ui_only(),'Manual callback switches to native manual screen')
+            check(ui.get_screen()==unreal.UIScreen.MANUAL and pc.is_ui_only(),'Manual callback switches to native manual screen')
             check(ui.get_displayed_text('TextBlock_0')=='돌아가기','Original manual return label')
             ui.call_method('BackClicked');phase('back',t)
         elif name=='back':
             if age<.1:return
-            check(ui.get_screen()==unreal.CAUIScreen.START,'Manual back callback restores start menu')
+            check(ui.get_screen()==unreal.UIScreen.START,'Manual back callback restores start menu')
             ui.call_method('StartClicked');phase('travel',t)
         elif name=='travel':
             if unreal.GameplayStatics.get_current_level_name(w,True)!='Lv_MainMap':return
             p=unreal.GameplayStatics.get_player_character(w,0)
-            if not isinstance(p,unreal.CAPlayerCharacter):return
+            if not isinstance(p,unreal.PlayerCharacter):return
             p.set_editor_property('can_be_damaged',False)
-            check(ui.get_screen()==unreal.CAUIScreen.GAMEPLAY and not pc.is_ui_only() and not pc.get_editor_property('show_mouse_cursor'),'Start callback travels to actual MainMap with gameplay input and hidden cursor')
+            check(ui.get_screen()==unreal.UIScreen.GAMEPLAY and not pc.is_ui_only() and not pc.get_editor_property('show_mouse_cursor'),'Start callback travels to actual MainMap with gameplay input and hidden cursor')
             s.update(player=p,mode=unreal.GameplayStatics.get_game_mode(w));phase('hud',t)
         elif name=='hud':
             if age<.3:return
@@ -67,8 +67,8 @@ def tick(delta):
         elif name=='health':
             if age<.1:return
             p=s['player'];check(ui.get_displayed_text('PlayerHealth')=='80','HUD reflects damage to health80')
-            for a in unreal.GameplayStatics.get_all_actors_of_class(w,unreal.CASpawnManager):a.destroy_actor()
-            drones=unreal.GameplayStatics.get_all_actors_of_class(w,unreal.CAEnemyDrone);check(len(drones)>0,'Actual map generated native drones')
+            for a in unreal.GameplayStatics.get_all_actors_of_class(w,unreal.SpawnManager):a.destroy_actor()
+            drones=unreal.GameplayStatics.get_all_actors_of_class(w,unreal.EnemyDrone);check(len(drones)>0,'Actual map generated native drones')
             for d in drones:d.stop_attacking()
             unreal.GameplayStatics.apply_damage(drones[0],100,None,None,unreal.DamageType);phase('count',t)
         elif name=='count':
@@ -77,10 +77,10 @@ def tick(delta):
             p.set_editor_property('can_be_damaged',True);unreal.GameplayStatics.apply_damage(p,1000,None,None,unreal.DamageType);phase('death',t)
         elif name=='death':
             if age<1.8:return
-            check(ui.get_screen()==unreal.CAUIScreen.GAMEPLAY and not pc.is_ui_only(),'HUD remains gameplay during original death delay')
+            check(ui.get_screen()==unreal.UIScreen.GAMEPLAY and not pc.is_ui_only(),'HUD remains gameplay during original death delay')
             phase('result',t)
         elif name=='result':
-            if ui.get_screen()!=unreal.CAUIScreen.RESULT:
+            if ui.get_screen()!=unreal.UIScreen.RESULT:
                 if age>1:raise TimeoutError('Result screen missing')
                 return
             check(pc.is_ui_only() and pc.get_editor_property('show_mouse_cursor'),'Result enables UIOnly and cursor')
@@ -92,7 +92,7 @@ def tick(delta):
             if not p or p==s['player'] or t>.5:return
             check(unreal.GameplayStatics.get_current_level_name(w,True)=='Lv_MainMap','Restart fixes original invalid MainMap request to actual Lv_MainMap')
             check(p.is_alive() and p.get_defeated_enemy_count()==0 and not unreal.GameplayStatics.get_game_mode(w).is_run_over(),'Restart resets health, count and run state')
-            check(ui.get_screen()==unreal.CAUIScreen.GAMEPLAY and not pc.is_ui_only(),'Restart removes result and restores gameplay input')
+            check(ui.get_screen()==unreal.UIScreen.GAMEPLAY and not pc.is_ui_only(),'Restart removes result and restores gameplay input')
             check(all(hashlib.sha256(f.read_bytes()).hexdigest()==h for f,h in s['hashes'].items()),'UI tests did not save maps')
             phase('done',t);finish()
     except Exception:r['errors'].append(traceback.format_exc());finish()

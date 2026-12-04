@@ -3,7 +3,7 @@ def vector_values(v,keys):return [float(getattr(v,k)) for k in keys]
 def compare_vec(a,b,rotation=False):
     return all(abs((x-y+180)%360-180 if rotation else x-y)<.001 for x,y in zip(a,b))
 def validate_cover(actor,row,source):
-    assert isinstance(actor,unreal.CAMainMapCoverActor)
+    assert isinstance(actor,unreal.MainMapCoverActor)
     assert compare_vec(vector_values(actor.get_actor_location(),('x','y','z')),row['location'])
     assert compare_vec(vector_values(actor.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],True)
     assert compare_vec(vector_values(actor.get_actor_scale3d(),('x','y','z')),row['scale'])

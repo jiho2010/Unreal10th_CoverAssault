@@ -10,7 +10,7 @@ def snapshot(a):
   d['mesh']=mesh.get_path_name() if mesh else None;d['materials']=[c.get_material(i).get_path_name() if c.get_material(i) else None for i in range(c.get_num_materials())]
  return d
 def validate_point(a,row):
- assert isinstance(a,unreal.CAMovePoint)
+ assert isinstance(a,unreal.MovePoint)
  assert compare_vec(vals(a.get_actor_location(),('x','y','z')),row['location'])
  assert compare_vec(vals(a.get_actor_rotation(),('pitch','yaw','roll')),row['rotation'],True)
  assert compare_vec(vals(a.get_actor_scale3d(),('x','y','z')),row['scale'])
@@ -18,7 +18,7 @@ def validate_point(a,row):
  assert not a.is_occupied() and a.get_current_drone() is None and a.get_editor_property('can_spawn')==row['can_spawn']
  return True
 
-match=re.search(r'-CAMainMapMovePointsReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line());out=pathlib.Path((match.group(1) or match.group(2)) if match else str(T/'Saved/Validation/MainMapMovePoints.json'))
+match=re.search(r'-MainMapMovePointsReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line());out=pathlib.Path((match.group(1) or match.group(2)) if match else str(T/'Saved/Validation/MainMapMovePoints.json'))
 r={'success':False,'map_saved':False,'errors':[],'points':[]}
 try:
  mapfile=T/'Content/Map/Lv_MainMap.umap';before=hashlib.sha256(mapfile.read_bytes()).hexdigest();world=unreal.EditorLoadingAndSavingUtils.load_map(f['map_package']);assert world
@@ -37,12 +37,12 @@ try:
   r['points'].append(dict(source_name=row['source_name'],actor_name=a.get_name(),passed=True))
  walls=json.loads((T/'Scripts/Editor/Data/MainMapWallIntegration.json').read_text(encoding='utf-8'))
  for row in walls['walls']:
-  a=bytag[row['source_tag']][0];assert isinstance(a,unreal.CAWall);center,extent=a.get_actor_bounds(False)
+  a=bytag[row['source_tag']][0];assert isinstance(a,unreal.Wall);center,extent=a.get_actor_bounds(False)
   assert (center-unreal.Vector(*row['expected_bounds']['center'])).length()<.2 and (extent-unreal.Vector(*row['expected_bounds']['extent'])).length()<.2
   box=a.get_component_by_class(unreal.BoxComponent);assert box.get_collision_enabled()==unreal.CollisionEnabled.QUERY_ONLY and box.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)==unreal.CollisionResponseType.ECR_BLOCK and box.get_collision_response_to_channel(unreal.CollisionChannel.ECC_CAMERA)==unreal.CollisionResponseType.ECR_IGNORE
  covers=json.loads((T/'Scripts/Editor/Data/MainMapCoverIntegration.json').read_text(encoding='utf-8'))
  for row in covers['placements']:validate_cover(bytag[row['tag']][0],row,next(x for x in covers['original'] if x['name']==row['name']))
- assert sum(isinstance(a,unreal.CAMovePoint) for a in actors)==11 and not any(isinstance(a,unreal.CASpawnManager) for a in actors) and not any(isinstance(a,unreal.CAEnemyDrone) for a in actors)
+ assert sum(isinstance(a,unreal.MovePoint) for a in actors)==11 and not any(isinstance(a,unreal.SpawnManager) for a in actors) and not any(isinstance(a,unreal.EnemyDrone) for a in actors)
  settings=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.WorldSettings)[0];mode=settings.get_editor_property('default_game_mode');assert (mode.get_path_name() if mode else None)==f['game_mode']
  r.update(total_actors=len(actors),existing_actors_preserved=len(f['existing_actors']),walls_verified=7,covers_verified=3,pending_original_tags=[tag for tag in walls['required_actor_tags'] if tag not in bytag],hash_unchanged=before==hashlib.sha256(mapfile.read_bytes()).hexdigest(),map_sha256=hashlib.sha256(mapfile.read_bytes()).hexdigest());assert r['hash_unchanged'] and len(r['pending_original_tags'])==1;r['success']=True
 except Exception:r['errors'].append(traceback.format_exc())

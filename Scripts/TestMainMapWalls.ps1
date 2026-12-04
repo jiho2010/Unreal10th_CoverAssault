@@ -12,7 +12,7 @@ if (Test-Path -LiteralPath $resultFile) { throw 'Use a fresh report directory' }
 $argsList = @((Join-Path $root 'Unreal10th_CoverAssault.uproject'), '-unattended', '-nullrhi', '-nosound', '-nop4',
     '-DisablePlugins=AllToolsets,ModelContextProtocol', '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities',
     '-run=pythonscript', ('-script=' + (Join-Path $PSScriptRoot 'Editor\ValidateMainMapWalls.py')),
-    ('-CAMainMapWallsReport=' + $resultFile), ('-abslog=' + (Join-Path $review 'Editor.log')))
+    ('-MainMapWallsReport=' + $resultFile), ('-abslog=' + (Join-Path $review 'Editor.log')))
 & (Join-Path $EngineRoot 'Engine\Binaries\Win64\UnrealEditor-Cmd.exe') @argsList *> (Join-Path $review 'Runner.log')
 $result = Get-Content -LiteralPath $resultFile -Raw | ConvertFrom-Json
 if (-not $result.success) { throw 'Integrated wall map validation failed' }

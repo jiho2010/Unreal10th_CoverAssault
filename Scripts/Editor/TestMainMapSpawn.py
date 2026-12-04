@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CAMainMapSpawnPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-MainMapSpawnPIEReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/MainMapSpawnPIE.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='pie', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def drones(world):
-    return list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.CAEnemyDrone))
+    return list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.EnemyDrone))
 
 def free_count(points):
     return sum(not p.is_occupied() for p in points)
@@ -67,10 +67,10 @@ def tick(delta):
         for d in live:
             d.stop_attacking() # Isolate initial generation/navigation; combat is the next stage.
             state.setdefault('spawn_times',{}).setdefault(d.get_name(),t-d.get_game_time_since_creation())
-            if d.get_movement_state()==unreal.CADroneMovementState.MOVING:state.setdefault('moving',set()).add(d.get_name())
+            if d.get_movement_state()==unreal.DroneMovementState.MOVING:state.setdefault('moving',set()).add(d.get_name())
             if d.is_arrived():state.setdefault('arrived',set()).add(d.get_name())
         if phase=='pie':
-            managers=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CASpawnManager);points=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMovePoint)
+            managers=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.SpawnManager);points=unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MovePoint)
             if t<.2 or len(managers)!=1 or len(points)!=11:return
             state.update(manager=managers[0],points=points)
             check(managers[0].get_initial_point_count()==11,'Automatic BeginPlay collects eleven actual map points')
@@ -92,7 +92,7 @@ def tick(delta):
             next_phase('movement',t)
         elif phase=='movement':
             report['drone_states']=[dict(name=d.get_name(),state=str(d.get_movement_state()),location=vec(d.get_actor_location()),target=vec(d.get_move_point().get_target_location()) if d.get_move_point() else None,velocity=vec(d.get_velocity())) for d in live]
-            failed=[d for d in live if d.get_movement_state()==unreal.CADroneMovementState.FAILED]
+            failed=[d for d in live if d.get_movement_state()==unreal.DroneMovementState.FAILED]
             if failed:check(False,'Actual map navigation must not fail for assigned targets')
             if len(state.get('arrived',set()))<11:
                 if age>60:raise TimeoutError('Not all eleven drones arrived; see positions and path survey')

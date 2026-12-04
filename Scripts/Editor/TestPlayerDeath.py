@@ -1,7 +1,7 @@
 import unreal,json,time,re,traceback,hashlib
 from pathlib import Path
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match=re.search(r'-CAPlayerDeathReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
+match=re.search(r'-PlayerDeathReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line())
 output=Path(match.group(1) or match.group(2))
 r=dict(checks=[],errors=[],trace=[],scene_saved=False,controls=['Destroy runtime spawner and initial drones to isolate player death','Runtime player positioning, one ammo expenditure and cover reload','Additional runtime actors for kill credits and EndPlay timer cleanup','Second PIE clears runtime mesh animation class to exercise playback-unavailable fallback; no assets saved'])
 s=dict(phase='boot',started=time.monotonic());handle=None
@@ -16,11 +16,11 @@ def spawn(w,cls,v):
     return lib.call_method('FinishSpawningActor',(a,tf,unreal.SpawnActorScaleMethod.MULTIPLY_WITH_ROOT))
 def damage(a,v):return unreal.GameplayStatics.apply_damage(a,v,None,None,unreal.DamageType)
 def credit(w):
-    d=spawn(w,unreal.CAEnemyDrone,unreal.Vector(5000,0,2000));damage(d,100)
+    d=spawn(w,unreal.EnemyDrone,unreal.Vector(5000,0,2000));damage(d,100)
 def count(n):
     check(s['player'].get_defeated_enemy_count()==n and s['hud'].get_displayed_kill_count()==n,'Player and HUD current count '+str(n))
 def clean(w):
-    for cls in [unreal.CASpawnManager,unreal.CAEnemyDrone,unreal.CAEnemyBullet]:
+    for cls in [unreal.SpawnManager,unreal.EnemyDrone,unreal.EnemyBullet]:
         for a in unreal.GameplayStatics.get_all_actors_of_class(w,cls):a.destroy_actor()
 def finish():
     global handle
@@ -44,7 +44,7 @@ def tick(delta):
         if name in ['boot','fallback_boot']:
             if t<.2:return
             clean(w);p=unreal.GameplayStatics.get_player_character(w,0);pc=unreal.GameplayStatics.get_player_controller(w,0)
-            check(isinstance(p,unreal.CAPlayerCharacter),'Actual map native player: '+name)
+            check(isinstance(p,unreal.PlayerCharacter),'Actual map native player: '+name)
             s.update(player=p,pc=pc,hud=pc.get_hud(),mode=unreal.GameplayStatics.get_game_mode(w))
             if name=='fallback_boot':
                 mesh=p.get_component_by_class(unreal.SkeletalMeshComponent);mesh.set_anim_instance_class(None)
@@ -57,12 +57,12 @@ def tick(delta):
             check(montage is not None and montage.get_path_name()=='/Game/Characters/Mannequins/Anims/Death/AM_Death.AM_Death','Original death montage resolves in fresh process')
             check(abs(montage.get_play_length()-3.033333)<.001 and anim is not None,'Original montage length and actual player animation instance')
             s.update(montage=montage,anim=anim,weapon=p.get_weapon(),player_class=p.get_class())
-            temp=spawn(w,unreal.CAPlayerCharacter,unreal.Vector(5000,1000,2000));damage(temp,100);temp.destroy_actor()
+            temp=spawn(w,unreal.PlayerCharacter,unreal.Vector(5000,1000,2000));damage(temp,100);temp.destroy_actor()
             check(True,'Destroyed pending-death pawn exercises timer cleanup')
             credit(w);count(1)
             p.set_aiming(True);check(s['weapon'].try_fire() and s['weapon'].get_ammo()==49,'Spend one real round before reload death')
             p.set_aiming(False)
-            cover=min(unreal.GameplayStatics.get_all_actors_of_class(w,unreal.CAMainMapCoverActor),key=lambda a:abs(a.get_actor_location().y-260))
+            cover=min(unreal.GameplayStatics.get_all_actors_of_class(w,unreal.MainMapCoverActor),key=lambda a:abs(a.get_actor_location().y-260))
             v=cover.get_editor_property('cover_anchor').get_world_location();p.set_actor_location(v,False,False);p.get_component_by_class(unreal.CharacterMovementComponent).stop_movement_immediately()
             s.update(cover=cover,component=p.get_editor_property('cover_component'));phase('enter',t);return
         p=s['player'];age=t-s['at'];mode=s['mode']

@@ -7295,7 +7295,7 @@
     },
     "CAWall_0": {
       "name": "CAWall_0",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall",
       "location": [
         0.0,
@@ -7319,7 +7319,7 @@
     },
     "CAWall_1": {
       "name": "CAWall_1",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall3",
       "location": [
         2690.0,
@@ -7343,7 +7343,7 @@
     },
     "CAWall_2": {
       "name": "CAWall_2",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall2",
       "location": [
         80.0,
@@ -7367,7 +7367,7 @@
     },
     "CAWall_3": {
       "name": "CAWall_3",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall4",
       "location": [
         2800.0,
@@ -7391,7 +7391,7 @@
     },
     "CAWall_4": {
       "name": "CAWall_4",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall5",
       "location": [
         2800.0,
@@ -7415,7 +7415,7 @@
     },
     "CAWall_5": {
       "name": "CAWall_5",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall6",
       "location": [
         2690.0,
@@ -7439,7 +7439,7 @@
     },
     "CAWall_6": {
       "name": "CAWall_6",
-      "cls": "/Script/Unreal10th_CoverAssault.CAWall",
+      "cls": "/Script/Unreal10th_CoverAssault.Wall",
       "label": "BP_Wall7",
       "location": [
         2800.0,
@@ -7463,7 +7463,7 @@
     },
     "CAMainMapCoverActor_0": {
       "name": "CAMainMapCoverActor_0",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover",
       "location": [
         200.0,
@@ -7487,7 +7487,7 @@
     },
     "CAMainMapCoverActor_1": {
       "name": "CAMainMapCoverActor_1",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover2",
       "location": [
         200.0,
@@ -7511,7 +7511,7 @@
     },
     "CAMainMapCoverActor_2": {
       "name": "CAMainMapCoverActor_2",
-      "cls": "/Script/Unreal10th_CoverAssault.CAMainMapCoverActor",
+      "cls": "/Script/Unreal10th_CoverAssault.MainMapCoverActor",
       "label": "BP_Cover3",
       "location": [
         200.0,

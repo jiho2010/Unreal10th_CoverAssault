@@ -2,7 +2,7 @@ import unreal, json, time, math, re, traceback
 from pathlib import Path
 
 unreal.EditorPythonScripting.set_keep_python_script_alive(True)
-match = re.search(r'-CASpawnManagerReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
+match = re.search(r'-SpawnManagerReport=(?:"([^"]+)"|(\S+))', unreal.SystemLibrary.get_command_line())
 output = Path((match.group(1) or match.group(2)) if match else str(Path(unreal.Paths.project_saved_dir()) / 'Validation/SpawnManager.json'))
 report = dict(checks=[], trace=[], errors=[], scene_saved=False, pie_started=False)
 state = dict(phase='navigation', started=time.monotonic(), phase_time=0.0, last_trace=-1.0)
@@ -42,7 +42,7 @@ def current(world, name):
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor) if a.get_name() == name), None)
 
 def drones(world):
-    return list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.CAEnemyDrone))
+    return list(unreal.GameplayStatics.get_all_actors_of_class(world, unreal.EnemyDrone))
 
 def free_count(points):
     return sum(not p.is_occupied() for p in points)
@@ -67,7 +67,7 @@ def tick(delta):
         world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
         if not world:return
         t=unreal.GameplayStatics.get_time_seconds(world)
-        points=list(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.CAMovePoint))
+        points=list(unreal.GameplayStatics.get_all_actors_of_class(world,unreal.MovePoint))
         if phase=='pie':
             if t<.2 or len(points)!=11:return
             actors={key:current(world,name) for key,name in state['names'].items()}
@@ -78,7 +78,7 @@ def tick(delta):
             if not path or not path.is_valid() or path.is_partial():return
             check(True,'Validation scene has a complete runtime navigation path')
             check(len(drones(world))==0,'Disabled test instances do not spawn before explicit start')
-            defaults=unreal.get_default_object(unreal.CASpawnManager.static_class())
+            defaults=unreal.get_default_object(unreal.SpawnManager.static_class())
             check(defaults.get_editor_property('auto_start_initial_spawn'),'Production manager defaults to automatic BeginPlay start')
             check(abs(defaults.get_editor_property('spawn_interval')-.5)<.001,'Original half-second interval is the default')
             check(free_count(points)==11,'All original eleven points begin free')
@@ -92,7 +92,7 @@ def tick(delta):
             return
         actors=state['actors'];manager=actors['primary'];live=drones(world)
         for drone in live:
-            if drone.get_movement_state() in (unreal.CADroneMovementState.MOVING,unreal.CADroneMovementState.ARRIVED):state['observed_moves'].add(drone.get_name())
+            if drone.get_movement_state() in (unreal.DroneMovementState.MOVING,unreal.DroneMovementState.ARRIVED):state['observed_moves'].add(drone.get_name())
             if drone.get_name() not in state['spawn_times']:
                 state['spawn_times'][drone.get_name()]=t-drone.get_game_time_since_creation()
         age=t-state['phase_time']
@@ -165,10 +165,10 @@ try:
     bounds=subsystem.spawn_actor_from_class(unreal.NavMeshBoundsVolume,unreal.Vector(center.x,center.y,300))
     bounds.set_actor_scale3d(unreal.Vector((max_x-min_x)/200+2,(max_y-min_y)/200+2,20))
     subsystem.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(min_x+300,min_y+300,150))
-    for point in fixture['points']:subsystem.spawn_actor_from_class(unreal.CAMovePoint,unreal.Vector(*point['location']))
+    for point in fixture['points']:subsystem.spawn_actor_from_class(unreal.MovePoint,unreal.Vector(*point['location']))
     actors={}
     for key in ('primary','pending','failure'):
-        actor=subsystem.spawn_actor_from_class(unreal.CASpawnManager,unreal.Vector(*fixture['manager']['location']))
+        actor=subsystem.spawn_actor_from_class(unreal.SpawnManager,unreal.Vector(*fixture['manager']['location']))
         actor.set_editor_property('auto_start_initial_spawn',False);actors[key]=actor
     actors['failure'].set_editor_property('drone_class',None)
     state['names']={k:a.get_name() for k,a in actors.items()}

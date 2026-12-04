@@ -2,7 +2,7 @@ import unreal,pathlib,json,hashlib,sys,re,traceback
 T=pathlib.Path(__file__).resolve().parents[2];sys.dont_write_bytecode=True;sys.path.insert(0,str(T/'Scripts/Editor'))
 from MainMapCoverCommon import validate_cover,vector_values,compare_vec
 f=json.loads((T/'Scripts/Editor/Data/MainMapCoverIntegration.json').read_text(encoding='utf-8'))
-match=re.search(r'-CAMainMapCoversReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line());out=pathlib.Path((match.group(1) or match.group(2)) if match else str(T/'Saved/Validation/MainMapCovers.json'))
+match=re.search(r'-MainMapCoversReport=(?:"([^"]+)"|(\S+))',unreal.SystemLibrary.get_command_line());out=pathlib.Path((match.group(1) or match.group(2)) if match else str(T/'Saved/Validation/MainMapCovers.json'))
 r={'success':False,'errors':[],'covers':[],'map_saved':False}
 try:
     mapfile=T/'Content/Map/Lv_MainMap.umap';before=hashlib.sha256(mapfile.read_bytes()).hexdigest()
